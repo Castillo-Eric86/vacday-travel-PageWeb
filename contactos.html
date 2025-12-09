@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultas y Reservas | Vacday</title>
+    <link rel="stylesheet" href="css/styleContactos.css">
+</head>
+
+<body>
+    <header>
+        <a href="index.html" target="_self">
+            <img id="imagenSinSombra" src="imagenes/logoVacday.png" alt="imagen de agencia de turismo VACday" width="80" height="65" title="Vacday"></a>
+        <h1><i><span id="tituloPrincipal">¡Contáctanos o reserva tu viaje con Vacday!</span></i></h1>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="destinos.html">Destinos</a></li>
+            <li><a href="contactos.html">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section>
+            <h2>Formulario de Consulta o Reserva</h2>
+            <form>
+                <div>
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                </div>
+                <div>
+                    <label for="email">Correo Electrónico:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div>
+                    <label for="destino">Destino Deseado:</label>
+                    <input type="text" id="destino" name="destino" list="paises">
+                    <datalist id="paises">
+                        <option value="Argentina"></option>
+                        <option value="Brasil"></option>
+                        <option value="Italia"></option>
+                        <option value="Estados Unidos"></option>
+                        <option value="Japón"></option>
+                        <option value="México"></option>
+                        </datalist>
+                </div>
+                <div>
+                    <label for="fecha">Fecha Estimada:</label>
+                    <input type="date" id="fecha" name="fecha">
+                </div>
+                <div class="alineacion">
+                    <label>Tipo de Viaje:</label><br>
+                    <input type="radio" id="aventura" name="tipoViaje" value="aventura">
+                    <label for="aventura">Aventura</label>
+                    <input type="radio" id="descanso" name="tipoViaje" value="descanso">
+                    <label for="descanso">Descanso</label>
+                    <input type="radio" id="cultural" name="tipoViaje" value="cultural">
+                    <label for="cultural">Cultural</label>
+                </div>
+                <div>
+                    <label>Intereses (puedes seleccionar varios):</label><br>
+                    <input type="checkbox" id="excursiones" name="intereses" value="excursiones">
+                    <label for="excursiones">Excursiones</label>
+                    <input type="checkbox" id="gastronomia" name="intereses" value="gastronomia">
+                    <label for="gastronomia">Gastronomía</label>
+                    <input type="checkbox" id="alojamiento" name="intereses" value="alojamiento">
+                    <label for="alojamiento">Alojamiento</label>
+                </div>
+                <div>
+                    <label for="comentarios">Comentarios Adicionales:</label>
+                    <textarea id="comentarios" name="comentarios"></textarea>
+                </div>
+                <button type="submit">Enviar Consulta o Pre-reserva</button>
+            </form>
+        </section>
+    </main>
+
+    <aside>
+        <section>
+            <h3>Información de Contacto</h3>
+            <p><strong>Dirección:</strong>gestionestudiantil@unahur.edu.ar</p>
+            <p><strong>Teléfono:</strong> 11 xxxx-xxxx</p>
+            <p><strong>Horarios de Atención:</strong>8:30 a 18:30</p>
+        </section>
+
+        <section>
+            <h3>Síguenos en Redes Sociales</h3>
+            <a href="https://www.facebook.com/UNAHUR" target="_blank" aria-label="Facebook"><img src="imagenes/facebookTransparente.png" alt="logo de imagen de Facebook" width="50" height="50"></a>
+            <a href="https://www.instagram.com/unahurlingham/?utm_source=ig_web_button_share_sheet" target="_blank" aria-label="Instagram"><img src="imagenes/instragramTransparente.png" alt="logo de imagen de Instagram" width="20" height="20"></a>
+            <a href="https://unahur.edu.ar/institucional/" target="_blank" aria-label="PaginaDeLaCompañia"><img src="imagenes/universidadHurlinghamLogo.png" alt="Twitter" width="100" height="30"></a>
+        </section>
+    </aside>
+
+    <footer>
+        <pre>Autor:Eric Gabriel Castillo <br>Comisión 6</pre>
+    </footer>
+</body>
+</html>
