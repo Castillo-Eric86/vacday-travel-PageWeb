@@ -23,6 +23,32 @@ build/
 .env
 .env.*
 !.env.example
+.envrc
+*.local
+
+# Credenciales, claves privadas y configuración de herramientas locales
+.aws/
+.ssh/
+.gnupg/
+.agents/
+.codex/
+.netlify/
+.vercel/
+.wrangler/
+.netrc
+.npmrc
+.pypirc
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+credentials.json
+service-account*.json
 
 # Registros y archivos temporales
 *.log
