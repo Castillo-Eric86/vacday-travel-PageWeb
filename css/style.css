@@ -3158,11 +3158,11 @@ p {
         display: none;
     }
 
-    .js .nav-toggle {
+    [data-nav-ready] .nav-toggle {
         display: inline-flex;
     }
 
-    .site-nav {
+    [data-nav-ready] .site-nav {
         position: absolute;
         top: 100%;
         left: 0;
@@ -3179,12 +3179,12 @@ p {
         visibility: hidden;
         transform: translateY(-8px);
         pointer-events: none;
-        transition: opacity 0.2s ease, transform 0.25s var(--ease), visibility 0.2s ease;
+        transition: opacity 0.2s ease, transform 0.25s var(--ease);
         max-height: calc(100vh - var(--header-h));
         overflow-y: auto;
     }
 
-    .site-nav.is-open {
+    [data-nav-ready] .site-nav.is-open {
         opacity: 1;
         visibility: visible;
         transform: translateY(0);
@@ -3208,39 +3208,24 @@ p {
         width: 100%;
     }
 
-    /* Si JavaScript está desactivado, mostrar la navegación como fallback */
-    @media (scripting: none) {
-        .site-header__inner {
-            flex-wrap: wrap;
-            row-gap: 0.75rem;
-        }
+    /* Los enlaces quedan visibles hasta que se inicializa el menú plegable. */
+    .site-header:not([data-nav-ready]) .site-header__inner {
+        flex-wrap: wrap;
+        row-gap: 0.75rem;
+    }
 
-        .site-nav {
-            position: static;
-            flex-direction: row;
-            flex-wrap: wrap;
-            align-items: center;
-            width: 100%;
-            padding: 0;
-            background-color: transparent;
-            border: 0;
-            box-shadow: none;
-            opacity: 1;
-            visibility: visible;
-            transform: none;
-            pointer-events: auto;
-            max-height: none;
-            overflow: visible;
-        }
+    .site-header:not([data-nav-ready]) .site-nav {
+        flex-wrap: wrap;
+        width: 100%;
+    }
 
-        .site-nav__list {
-            flex-direction: row;
-            flex-wrap: wrap;
-        }
+    .site-header:not([data-nav-ready]) .site-nav__list {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
 
-        .site-nav__cta {
-            width: auto;
-        }
+    .site-header:not([data-nav-ready]) .site-nav__cta {
+        width: auto;
     }
 
     .hero__grid,

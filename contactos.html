@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com https://www.google.com; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com https://www.google.com; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="description" content="Contactate con Vacday para planificar tu viaje: formulario de consulta o pre-reserva, información de contacto, preguntas frecuentes y política de privacidad.">
     <meta name="theme-color" content="#0a2342">
@@ -92,14 +92,12 @@
                         <p class="lead">Completá tus datos y prepararemos la consulta. Los campos marcados con <span class="req" aria-hidden="true">*</span> son obligatorios.</p>
                     </header>
 
-                    <noscript>
-                        <p class="price-note">
-                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-info"></use></svg>
-                            <span>El formulario necesita JavaScript para validar los datos y preparar el correo. También podés escribirnos directamente a <a href="mailto:gestionestudiantil@unahur.edu.ar">gestionestudiantil@unahur.edu.ar</a>.</span>
-                        </p>
-                    </noscript>
+                    <p class="price-note" data-contact-fallback>
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-info"></use></svg>
+                        <span>Si el formulario no está disponible, escribinos directamente a <a href="mailto:gestionestudiantil@unahur.edu.ar">gestionestudiantil@unahur.edu.ar</a>.</span>
+                    </p>
 
-                    <form class="contact-form" id="formConsulta" method="post" data-contact-form data-reveal>
+                    <form class="contact-form" id="formConsulta" method="post" data-contact-form hidden>
                         <div class="form-row">
                             <div class="field">
                                 <label for="nombre">Nombre y apellido <span class="req" aria-hidden="true">*</span></label>
@@ -201,7 +199,7 @@
                         </div>
 
                         <div class="form-actions">
-                            <button class="btn btn--primary btn--lg" type="submit">Enviar consulta o pre-reserva <svg class="icon icon--arrow" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></button>
+                            <button class="btn btn--primary btn--lg" type="submit" disabled>Preparar consulta o pre-reserva <svg class="icon icon--arrow" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></button>
                             <p class="form-privacy-note">
                                 <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-shield"></use></svg>
                                 <span>Tus datos se procesan en tu navegador. No se envían ni almacenan en este sitio.</span>

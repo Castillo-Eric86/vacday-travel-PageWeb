@@ -32,7 +32,7 @@ Está construido como **sitio estático puro** (HTML, CSS y JavaScript sin frame
 - Campo trampa (*honeypot*) oculto para descartar envíos automatizados de spam.
 - Consentimiento obligatorio y aviso de privacidad.
 - **No envía datos a un servidor**: valida en el navegador, arma un resumen de la consulta y ofrece abrirlo en el cliente de correo (`mailto:`) o copiarlo al portapapeles.
-- Aviso `<noscript>` con correo alternativo si JavaScript está desactivado.
+- El correo alternativo queda disponible si JavaScript está desactivado o si el formulario no puede inicializarse.
 
 ### Seguridad y privacidad
 - **Política de Seguridad de Contenido (CSP)** restrictiva declarada en cada página y reforzada por cabeceras HTTP (ver más abajo).
@@ -108,6 +108,8 @@ El sitio no necesita compilación: basta con subir todos los archivos a un hosti
 - **Apache / hosting compartido:** subir los archivos respetando la estructura. `.htaccess` configura las cabeceras, los tipos MIME, la caché y la página 404 (`/404.html`).
 - **GitHub Pages:** funciona directamente, pero no aplica cabeceras personalizadas. La CSP declarada en `<meta>` en cada página sigue activa; para cabeceras completas (incluida `frame-ancestors`) conviene usar un hosting que las soporte o un proxy/CDN.
 
+La página 404 resuelve sus enlaces y recursos desde el elemento `<base>` de `404.html`. Está configurado para `/vacday-travel-PageWeb/404.html` en GitHub Pages. Si publicás el sitio en la raíz de un dominio, usá `/404.html`; si lo publicás en otra subcarpeta, indicá su ruta completa desde la raíz. En Apache, ajustá también `ErrorDocument 404` para que apunte al archivo en esa subcarpeta.
+
 Se recomienda publicar siempre con **HTTPS**: es necesario para el portapapeles moderno y para que HSTS tenga efecto.
 
 ### Publicar en GitHub
@@ -143,7 +145,7 @@ img-src 'self' data:; font-src 'self'; media-src 'self';
 manifest-src 'self';
 frame-src https://www.youtube-nocookie.com https://www.google.com;
 connect-src 'self'; object-src 'none'; base-uri 'self';
-form-action 'self'; upgrade-insecure-requests
+form-action 'none'; upgrade-insecure-requests
 ```
 
 En `_headers` y `.htaccess` se agrega `frame-ancestors 'none'` (no válido dentro de `<meta>`), junto con:
@@ -157,7 +159,7 @@ En `_headers` y `.htaccess` se agrega `frame-ancestors 'none'` (no válido dentr
 - `X-Permitted-Cross-Domain-Policies: none`
 
 ### Sobre el formulario
-El formulario **no transmite ni almacena información** en el sitio. Al enviarlo, el navegador valida los campos y genera un texto con la consulta que la persona decide enviar desde su propio correo electrónico. Si en el futuro se desea recibir los mensajes automáticamente, será necesario contratar un servicio de formularios o un backend propio y ajustar la CSP (`form-action` / `connect-src`) y el JavaScript en consecuencia.
+El formulario **no transmite ni almacena información** en el sitio. JavaScript lo habilita una vez inicializado y prepara el texto que la persona decide enviar desde su cliente de correo. La CSP bloquea los envíos HTML nativos. Si se incorpora un servicio de formularios o un backend, habrá que ajustar la política y el flujo según cómo se envíen los mensajes.
 
 ### Sobre los embeds
 El mapa y el reproductor de YouTube se insertan dinámicamente solo después de un clic, con `sandbox` y `allowfullscreen`. Al activarlos, el navegador se conecta a Google/YouTube y quedan vigentes las políticas de privacidad de esos servicios.
@@ -170,7 +172,7 @@ El mapa y el reproductor de YouTube se insertan dinámicamente solo después de 
 El correo publicado es `gestionestudiantil@unahur.edu.ar` y el teléfono figura como `11 xxxx-xxxx`. Para actualizarlos hay que revisar:
 
 - El pie de página y las secciones de contacto de `index.html`, `destinos.html`, `contactos.html` y `404.html`.
-- El enlace `mailto:` del bloque `<noscript>` y del panel de resultado en `contactos.html`.
+- Los enlaces `mailto:` del aviso alternativo y del panel de resultado en `contactos.html`.
 - La constante `CONTACT_EMAIL` al comienzo de `js/main.js`.
 
 Las redes sociales del pie actualmente enlazan a los perfiles de UNAHUR; se pueden reemplazar por las cuentas oficiales de Vacday.

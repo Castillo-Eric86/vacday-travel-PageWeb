@@ -27,6 +27,12 @@
         const toggle = doc.querySelector('[data-nav-toggle]');
         const nav = doc.querySelector('[data-nav]');
 
+        // En la página 404, el salto debe apuntar a la URL actual, no a la URL base.
+        const skipLink = doc.querySelector('.page-404 .skip-link');
+        if (skipLink) {
+            skipLink.href = new URL('#contenido', window.location.href).href;
+        }
+
         if (header) {
             let ticking = false;
             const updateHeader = () => {
@@ -117,6 +123,7 @@
                     }
                 });
             }
+            header?.setAttribute('data-nav-ready', '');
         }
 
         doc.querySelectorAll('[data-year]').forEach((el) => {
@@ -353,6 +360,8 @@
             return;
         }
 
+        const fallback = doc.querySelector('[data-contact-fallback]');
+        const submitButton = form.querySelector('button[type="submit"]');
         const resultPanel = doc.querySelector('[data-form-result]');
         const summaryEl = doc.querySelector('[data-result-summary]');
         const mailtoLink = doc.querySelector('[data-result-mailto]');
@@ -366,6 +375,10 @@
         const viajerosSelect = form.querySelector('#viajeros');
         const honeypot = form.querySelector('#website');
 
+        if (!fallback || !submitButton || !resultPanel || !summaryEl || !mailtoLink) {
+            return;
+        }
+
         const fields = {
             nombre: form.querySelector('#nombre'),
             email: form.querySelector('#email'),
@@ -375,7 +388,7 @@
             consentimiento: form.querySelector('#consentimiento')
         };
 
-        /* La validación nativa queda como respaldo sin JS; con JS usamos mensajes propios */
+        /* El formulario solo se habilita con la validación y el resumen de JavaScript. */
         form.noValidate = true;
 
         /* Fecha mínima: hoy (hora local) */
@@ -651,6 +664,10 @@
                 }
             });
         }
+
+        submitButton.disabled = false;
+        form.hidden = false;
+        fallback.hidden = true;
     };
 
     /* ----------------------------------------------------------------------
