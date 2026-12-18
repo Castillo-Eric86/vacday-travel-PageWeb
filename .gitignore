@@ -1,0 +1,33 @@
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores y herramientas
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+
+# Dependencias y compilaciones (el sitio no las usa, pero evita subirlas si se agregan)
+node_modules/
+dist/
+build/
+.cache/
+.parcel-cache/
+
+# Variables de entorno y configuración local
+.env
+.env.*
+!.env.example
+
+# Registros y archivos temporales
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.tmp
+*.bak

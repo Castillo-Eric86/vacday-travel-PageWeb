@@ -1,403 +1,853 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-AR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Destinos, nacionales e internacionales | Vacday</title>
-    <link rel="stylesheet" href="css/styleDestinos.css">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com https://www.google.com; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="description" content="Destinos nacionales e internacionales de Vacday: Salta y Jujuy, Bariloche, Córdoba, Ushuaia, Buenos Aires, Italia, Estados Unidos, Japón, México y Brasil. Actividades, duración, qué llevar y precios estimados.">
+    <meta name="theme-color" content="#0a2342">
+    <title>Destinos nacionales e internacionales | Vacday</title>
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:site_name" content="Vacday">
+    <meta property="og:title" content="Destinos | Vacday">
+    <meta property="og:description" content="Explorá nuestros paquetes nacionales e internacionales con actividades, duración, recomendaciones y precios estimados.">
+
+    <link rel="icon" type="image/png" href="imagenes/favicon.png">
+    <link rel="apple-touch-icon" href="imagenes/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="preload" href="fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
 </head>
 
-<body>
-    <header>
-        <a href="index.html" target=_self>
-            <img id="imagenSinSombra" src="imagenes/logoVacday.png" alt="imagen de agencia de turismo VACday" width="80" height="65" title="Vacday"></a>
-        <h1><i><span id="tituloPrincipal">Destinos Vacday!</span></i></h1>
+<body class="page-destinos">
+    <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+    <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+        <symbol id="icon-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+        <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+        <symbol id="icon-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+        <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+        <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+        <symbol id="icon-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+        <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+        <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+        <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+        <symbol id="icon-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></symbol>
+        <symbol id="icon-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></symbol>
+    </svg>
+
+    <header class="site-header" data-header>
+        <div class="container site-header__inner">
+            <a class="brand" href="index.html" aria-label="Vacday — Ir al inicio">
+                <img class="brand__logo" src="imagenes/logoVacday.png" alt="Logo de Vacday, agencia de turismo" width="160" height="131">
+                <span class="brand__tag">Agencia de<br>viajes</span>
+            </a>
+
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir menú de navegación" data-nav-toggle>
+                <svg class="icon icon--open" aria-hidden="true" focusable="false"><use href="#icon-menu"></use></svg>
+                <svg class="icon icon--close" aria-hidden="true" focusable="false"><use href="#icon-x"></use></svg>
+            </button>
+
+            <nav class="site-nav" id="primary-nav" aria-label="Navegación principal" data-nav>
+                <ul class="site-nav__list">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="destinos.html" aria-current="page">Destinos</a></li>
+                    <li><a href="contactos.html">Contacto</a></li>
+                </ul>
+                <a class="btn btn--primary btn--sm site-nav__cta" href="contactos.html#formulario">Planificá tu viaje</a>
+            </nav>
+        </div>
     </header>
 
-    <nav>
-        <ul>
-            <li><a href="index.html">Inicio</a></li>
-            <li><a href="destinos.html">Destinos</a></li>
-            <li><a href="contactos.html">Contacto</a></li> 
-        </ul>
-    </nav>
-    <div id="navegacionUsuario">
-        <h3><span id="TablaDeContenido">Tabla de contenido</span></h3>
-        <ul>
-            <li><a href="#introDestinos">Introducción</a></li>
-            <li><a href="#lugaresNacionales">Lugares que puedas vacacionar nacionalmente</a></li>
-            <li><a href="#lugaresInternacionales">Lugares que puedas vacacionar de forma internacional</a></li>
-            <li><a href="#tablaDePrecio">Tabla de precios nacionales e internacionales</a></li>
-        </ul>
-    </div>
-    <div>
-        <article>
-                <header id="introDestinos">
-                    <h2><i>Información y recomendaciones de nuestros viajes</i></h2>
-                    <p>Conocé cada <strong>destino</strong> en detalle: ubicación, actividades destacadas, duración del paquete, servicios incluidos y precios estimados.
-                    Vos elegís el lugar... ¡nosotros nos encargamos del resto!
-                    Empezá a planear tu próxima aventura con Vacday. ¡Tu viaje ideal está a solo un clic de distancia!</p>
-                </header>
-        </article>
-    </div>
-    <br>
-    <div class="contenedorConAside">
-        <main>
-            <div class="destinosPopulares">
-                <h3>🇦🇷 Descubre Argentina desde La Pampa</h3>
-                <p>Nuestros destinos nacionales más populares entre los viajeros pampeanos:</p>
-                <ul>
-                    <li><a href="#cordoba">Córdoba: Sierras y tradición</a></li>
-                    <li><a href="#bariloche">Bariloche: La belleza de la Patagonia</a></li>
-                    <li><a href="#ushuaia">Ushuaia: El fin del mundo te espera</a></li>
+    <main id="contenido">
+        <section class="page-hero page-hero--destinos" id="introDestinos" aria-labelledby="destinos-title">
+            <div class="container page-hero__inner">
+                <nav class="breadcrumb" aria-label="Miga de pan">
+                    <a href="index.html">Inicio</a>
+                    <span aria-hidden="true">/</span>
+                    <span aria-current="page">Destinos</span>
+                </nav>
+                <p class="eyebrow eyebrow--light">Catálogo Vacday</p>
+                <h1 id="destinos-title">Destinos que inspiran, <em>viajes que se disfrutan.</em></h1>
+                <p>Conocé cada destino en detalle: ubicación, actividades destacadas, duración del paquete, servicios incluidos y precios estimados. Vos elegís el lugar… ¡nosotros nos encargamos del resto!</p>
+            </div>
+        </section>
+
+        <!-- Barra de filtros y búsqueda -->
+        <div class="dest-toolbar" role="region" aria-label="Filtrar y buscar destinos">
+            <div class="container dest-toolbar__inner">
+                <div class="filter-pills" role="group" aria-label="Filtrar por tipo de destino">
+                    <button class="filter-pill" type="button" data-filter="all" aria-pressed="true">Todos <span class="filter-pill__count">10</span></button>
+                    <button class="filter-pill" type="button" data-filter="nacional" aria-pressed="false">Nacionales <span class="filter-pill__count">5</span></button>
+                    <button class="filter-pill" type="button" data-filter="internacional" aria-pressed="false">Internacionales <span class="filter-pill__count">5</span></button>
+                </div>
+                <div class="search-box">
+                    <label class="sr-only" for="buscar-destino">Buscar destino, país o actividad</label>
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-search"></use></svg>
+                    <input type="search" id="buscar-destino" name="buscar" placeholder="Buscar destino, país o actividad…" autocomplete="off" maxlength="60" data-dest-search>
+                </div>
+            </div>
+        </div>
+
+        <section class="section section--tight" aria-label="Listado de destinos">
+            <div class="container">
+                <p class="dest-status" role="status" aria-live="polite" data-dest-status>Mostrando los 10 destinos disponibles.</p>
+
+                <!-- Destinos nacionales -->
+                <div class="dest-group" id="nacionales" data-group="nacional">
+                    <header class="dest-group__head" data-reveal>
+                        <div>
+                            <span class="badge badge--nacional">Nacionales</span>
+                            <h2 id="lugaresNacionales">Vacaciones nacionales para disfrutar</h2>
+                            <p>Explorar Argentina es redescubrir paisajes únicos, culturas diversas y tradiciones que nos llenan de orgullo. Desde las sierras cordobesas hasta la magia del sur patagónico, pasando por los colores del norte y el ritmo de las grandes ciudades, unas vacaciones nacionales son la excusa perfecta para conectarte con lo auténtico. En Vacday te ofrecemos paquetes pensados para que disfrutes lo mejor de cada rincón de Argentina con comodidad y tranquilidad.</p>
+                        </div>
+                        <a class="link-arrow" href="#paquetes">Ver precios nacionales <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a>
+                    </header>
+
+                    <div class="dest-grid">
+                        <article class="dest-card" id="saltaJujuy" data-tipo="nacional" data-destino="Salta y Jujuy" data-reveal>
+                            <div class="dest-card__media">
+                                <img src="imagenes/destinosSaltaJujuy.jpeg" alt="Cerro de los Siete Colores y paisaje andino en Salta y Jujuy" width="474" height="228" loading="lazy" decoding="async">
+                                <div class="dest-card__badges">
+                                    <span class="badge badge--solid-nacional">Nacional</span>
+                                    <span class="badge badge--dias"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-clock"></use></svg> 6 días · 5 noches</span>
+                                </div>
+                            </div>
+                            <div class="dest-card__body">
+                                <p class="dest-card__loc"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-pin"></use></svg> Noroeste de Argentina</p>
+                                <h3 class="dest-card__title">Salta y Jujuy</h3>
+                                <p class="dest-card__subtitle">Norte Argentino</p>
+                                <p class="dest-card__desc"><strong>Actividades destacadas:</strong> Recorrido por la Quebrada de Humahuaca, visita a Purmamarca y su Cerro de los Siete Colores, city tour por Salta, excursión a Cafayate con degustación de vinos y caminatas por los Valles Calchaquíes.</p>
+                                <div class="dest-card__meta">
+                                    <div class="price">
+                                        <span class="price__label">Precio estimado</span>
+                                        <strong class="price__value">ARS 460.000 – 550.000</strong>
+                                        <span class="price__note">por persona, según destino (Salta o Jujuy)</span>
+                                    </div>
+                                    <a class="btn btn--primary btn--sm" href="contactos.html?destino=Salta%20y%20Jujuy#formulario">Consultar <svg class="icon icon--arrow" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a>
+                                </div>
+                                <details class="dest-card__details">
+                                    <summary>Qué llevar y recomendaciones <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"></use></svg></summary>
+                                    <div class="dest-card__lists">
+                                        <div>
+                                            <h4>Qué llevar</h4>
+                                            <ul>
+                                                <li>Ropa ligera para el día</li>
+                                                <li>Gorro y anteojos de sol</li>
+                                                <li>Protector solar</li>
+                                                <li>Zapatos cómodos</li>
+                                            </ul>
+                                        </div>
+                                        <div>
+                                            <h4>Recomendaciones</h4>
+                                            <ul>
+                                                <li>Altamente recomendado para viajeros culturales</li>
+                                                <li>Comprar artesanías locales</li>
+                                                <li>Ideal para amantes del vino (zona de bodegas)</li>
+                                                <li>Tener en cuenta la altura (puede causar mareos leves)</li>
+                                                <li>Aprovechar para tomar fotos de paisajes únicos</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+                        </article>
+
+                        <article class="dest-card" id="bariloche" data-tipo="nacional" data-destino="Bariloche y Villa La Angostura" data-reveal>
+                            <div class="dest-card__media">
+                                <img src="imagenes/destinosBarilocheAngostura.jpeg" alt="Lago turquesa rodeado de bosques y montañas en Bariloche y Villa La Angostura" width="474" height="316" loading="lazy" decoding="async">
+                                <div class="dest-card__badges">
+                                    <span class="badge badge--solid-nacional">Nacional</span>
+                                    <span class="badge badge--dias"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-clock"></use></svg> 6 días · 5 noches</span>
+                                </div>
+                            </div>
+                            <div class="dest-card__body">
+                                <p class="dest-card__loc"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-pin"></use></svg> Región Andina · Río Negro y Neuquén</p>
+                                <h3 class="dest-card__title">Bariloche y Villa La Angostura</h3>
+                                <p class="dest-card__subtitle">Patagonia</p>
+                                <p class="dest-card__desc"><strong>Actividades destacadas:</strong> Navegación por el Lago Nahuel Huapi, excursión al Cerro Catedral, Circuito Chico, caminatas por el Bosque de Arrayanes y gastronomía patagónica.</p>
+                                <div class="dest-card__meta">
+                                    <div class="price">
+                                        <span class="price__label">Precio estimado</span>
+                                        <strong class="price__value">ARS 1.160.000</strong>
+                                        <span class="price__note">por persona</span>
+                                    </div>
+                                    <a class="btn btn--primary btn--sm" href="contactos.html?destino=Bariloche%20y%20Villa%20La%20Angostura#formulario">Consultar <svg class="icon icon--arrow" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a>
+                                </div>
+                                <details class="dest-card__details">
+                                    <summary>Qué llevar y recomendaciones <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"></use></svg></summary>
+                                    <div class="dest-card__lists">
+                                        <div>
+                                            <h4>Qué llevar</h4>
+                                            <ul>
+                                                <li>Ropa de abrigo</li>
+                                                <li>Calzado cómodo e impermeable</li>
+                                                <li>Cámara fotográfica</li>
+                                                <li>Manteca de cacao y protector solar</li>
+                                                <li>Documento de identidad</li>
+                                            </ul>
+                                        </div>
+                                        <div>
+                                            <h4>Recomendaciones</h4>
+                                            <ul>
+                                                <li>Actividad ideal todo el año (invierno o verano)</li>
+                                                <li>Probar chocolates artesanales</li>
+                                                <li>Llevar abrigo aún en verano, noches frías</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+                        </article>
+
+                        <article class="dest-card" id="cordoba" data-tipo="nacional" data-destino="Córdoba" data-reveal>
+                            <div class="dest-card__media">
+                                <img src="imagenes/destinosCordoba.jpg" alt="Río serrano con vegetación y sierras en Córdoba" width="1000" height="667" loading="lazy" decoding="async">
+                                <div class="dest-card__badges">
+                                    <span class="badge badge--solid-nacional">Nacional</span>
+                                    <span class="badge badge--dias"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-clock"></use></svg> 5 días · 4 noches</span>
+                                </div>
+                            </div>
+                            <div class="dest-card__body">
+                                <p class="dest-card__loc"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-pin"></use></svg> Centro de Argentina</p>
+                                <h3 class="dest-card__title">Córdoba</h3>
+                                <p class="dest-card__subtitle">Sierras y cultura serrana</p>
+                                <p class="dest-card__desc"><strong>Actividades destacadas:</strong> Caminatas por el Cerro Uritorco, visita a Villa Carlos Paz, recorrido por pueblos históricos como La Cumbrecita y Alta Gracia, degustación de salames en Colonia Caroya y vinos regionales.</p>
+                                <div class="dest-card__meta">
+                                    <div class="price">
+                                        <span class="price__label">Precio estimado</span>
+                                        <strong class="price__value">ARS 750.000</strong>
+                                        <span class="price__note">por persona</span>
+                                    </div>
+                                    <a class="btn btn--primary btn--sm" href="contactos.html?destino=C%C3%B3rdoba#formulario">Consultar <svg class="icon icon--arrow" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a>
+                                </div>
+                                <details class="dest-card__details">
+                                    <summary>Qué llevar y recomendaciones <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"></use></svg></summary>
+                                    <div class="dest-card__lists">
+                                        <div>
+                                            <h4>Qué llevar</h4>
+                                            <ul>
+                                                <li>Ropa cómoda para caminatas</li>
+                                                <li>Calzado deportivo</li>
+                                                <li>Protector solar</li>
+                                                <li>Cámara o celular con espacio</li>
+                                                <li>Ropa de abrigo liviana (según temporada)</li>
+                                            </ul>
+                                        </div>
+                                        <div>
+                                            <h4>Recomendaciones</h4>
+                                            <ul>
+                                                <li>Consultar el clima antes del viaje</li>
+                                                <li>Hidratarse durante las excursiones</li>
+                                                <li>Ideal para viajes culturales y de relax</li>
+                                                <li>Probar comida regional (empanadas, cabrito, alfajores)</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+                        </article>
+
+                        <article class="dest-card" id="ushuaia" data-tipo="nacional" data-destino="Ushuaia" data-reveal>
+                            <div class="dest-card__media">
+                                <img src="imagenes/destinosUshuaia.jpg" alt="Ushuaia nevada con montañas, barcos y luces reflejadas en el agua" width="1100" height="734" loading="lazy" decoding="async">
+                                <div class="dest-card__badges">
+                                    <span class="badge badge--solid-nacional">Nacional</span>
+                                    <span class="badge badge--dias"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-clock"></use></svg> 6 días · 5 noches</span>
+                                </div>
+                            </div>
+                            <div class="dest-card__body">
+                                <p class="dest-card__loc"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-pin"></use></svg> Tierra del Fuego · Sur de Argentina</p>
+                                <h3 class="dest-card__title">Ushuaia</h3>
+                                <p class="dest-card__subtitle">Fin del mundo y naturaleza extrema</p>
+                                <p class="dest-card__desc"><strong>Actividades destacadas:</strong> Navegación por el Canal Beagle, visita al Parque Nacional Tierra del Fuego, excursión al Glaciar Martial, paseo en el Tren del Fin del Mundo y gastronomía fueguina (centolla y cordero patagónico).</p>
+                                <div class="dest-card__meta">
+                                    <div class="price">
+                                        <span class="price__label">Precio estimado</span>
+                                        <strong class="price__value">ARS 680.000</strong>
+                                        <span class="price__note">por persona</span>
+                                    </div>
+                                    <a class="btn btn--primary btn--sm" href="contactos.html?destino=Ushuaia#formulario">Consultar <svg class="icon icon--arrow" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a>
+                                </div>
+                                <details class="dest-card__details">
+                                    <summary>Qué llevar y recomendaciones <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"></use></svg></summary>
+                                    <div class="dest-card__lists">
+                                        <div>
+                                            <h4>Qué llevar</h4>
+                                            <ul>
+                                                <li>Ropa térmica e impermeable</li>
+                                                <li>Calzado de trekking</li>
+                                                <li>Guantes, bufanda y gorro</li>
+                                                <li>Mochila pequeña para excursiones</li>
+                                                <li>Lentes de sol</li>
+                                            </ul>
+                                        </div>
+                                        <div>
+                                            <h4>Recomendaciones</h4>
+                                            <ul>
+                                                <li>Ideal para amantes de la naturaleza y la nieve</li>
+                                                <li>Tener batería extra o powerbank para dispositivos</li>
+                                                <li>Llevar efectivo (algunos lugares no aceptan tarjeta)</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+                        </article>
+
+                        <article class="dest-card" id="buenosAiresCiudad" data-tipo="nacional" data-destino="Buenos Aires" data-reveal>
+                            <div class="dest-card__media">
+                                <img src="imagenes/destinoBuenosAiresTurismo.jpg" alt="Palacio del Congreso de la Nación entre árboles y luz dorada en Buenos Aires" width="1200" height="675" loading="lazy" decoding="async">
+                                <div class="dest-card__badges">
+                                    <span class="badge badge--solid-nacional">Nacional</span>
+                                    <span class="badge badge--dias"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-clock"></use></svg> 7 días · 6 noches</span>
+                                </div>
+                            </div>
+                            <div class="dest-card__body">
+                                <p class="dest-card__loc"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-pin"></use></svg> Capital Federal · Argentina</p>
+                                <h3 class="dest-card__title">Buenos Aires</h3>
+                                <p class="dest-card__subtitle">Cultura, historia y gastronomía</p>
+                                <p class="dest-card__desc"><strong>Actividades destacadas:</strong> Visita guiada por el Casco Histórico (Casa Rosada, Cabildo, Plaza de Mayo), recorrido por barrios icónicos como San Telmo, La Boca y Recoleta, espectáculos de tango, shopping y circuitos gastronómicos.</p>
+                                <div class="dest-card__meta">
+                                    <div class="price">
+                                        <span class="price__label">Precio estimado</span>
+                                        <strong class="price__value">ARS 960.000</strong>
+                                        <span class="price__note">por persona</span>
+                                    </div>
+                                    <a class="btn btn--primary btn--sm" href="contactos.html?destino=Buenos%20Aires#formulario">Consultar <svg class="icon icon--arrow" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a>
+                                </div>
+                                <details class="dest-card__details">
+                                    <summary>Qué llevar y recomendaciones <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"></use></svg></summary>
+                                    <div class="dest-card__lists">
+                                        <div>
+                                            <h4>Qué llevar</h4>
+                                            <ul>
+                                                <li>Ropa urbana y cómoda</li>
+                                                <li>Calzado para caminatas</li>
+                                                <li>Celular con datos o mapas offline</li>
+                                                <li>Cargador portátil</li>
+                                                <li>DNI o pasaporte</li>
+                                            </ul>
+                                        </div>
+                                        <div>
+                                            <h4>Recomendaciones</h4>
+                                            <ul>
+                                                <li>Llevar calzado cómodo para city tours</li>
+                                                <li>Ideal para actividades culturales y compras</li>
+                                                <li>Cuidar pertenencias en zonas turísticas</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Destinos internacionales -->
+                <div class="dest-group" id="internacionales" data-group="internacional">
+                    <header class="dest-group__head" data-reveal>
+                        <div>
+                            <span class="badge badge--internacional">Internacionales</span>
+                            <h2 id="lugaresInternacionales">Vacaciones internacionales que no te podés perder</h2>
+                            <p>Viajar al exterior es abrir la puerta a nuevas culturas, idiomas y paisajes que amplían tu horizonte. Ya sea recorriendo ciudades emblemáticas, relajándote en playas exóticas o sumergiéndote en la historia y gastronomía de otros países, en Vacday te acompañamos en cada paso para que vivas el mundo sin preocupaciones: con vuelos, alojamientos y actividades cuidadosamente organizadas, tu única tarea será disfrutar de una aventura inolvidable.</p>
+                        </div>
+                        <a class="link-arrow" href="#paquetes">Ver precios internacionales <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a>
+                    </header>
+
+                    <div class="dest-grid">
+                        <article class="dest-card" id="italiaTour" data-tipo="internacional" data-destino="Italia" data-reveal>
+                            <div class="dest-card__media">
+                                <img src="imagenes/destinosItalia.jpg" alt="Canal y góndolas en Venecia con la basílica de Santa María della Salute al atardecer" width="1000" height="500" loading="lazy" decoding="async">
+                                <div class="dest-card__badges">
+                                    <span class="badge badge--solid-internacional">Internacional</span>
+                                    <span class="badge badge--dias"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-clock"></use></svg> 10 días · 8 noches</span>
+                                </div>
+                            </div>
+                            <div class="dest-card__body">
+                                <p class="dest-card__loc"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-pin"></use></svg> Europa Occidental</p>
+                                <h3 class="dest-card__title">Italia</h3>
+                                <p class="dest-card__subtitle">Tour Roma, Florencia y Venecia</p>
+                                <p class="dest-card__desc"><strong>Actividades destacadas:</strong> Recorrida por el Coliseo y el Vaticano en Roma, paseo por la Galería Uffizi y el Duomo de Florencia, navegación por los canales de Venecia en góndola, degustación de vinos y platos típicos italianos.</p>
+                                <div class="dest-card__meta">
+                                    <div class="price">
+                                        <span class="price__label">Precio estimado</span>
+                                        <strong class="price__value">ARS 1.700.000</strong>
+                                        <span class="price__note">por persona</span>
+                                    </div>
+                                    <a class="btn btn--primary btn--sm" href="contactos.html?destino=Italia#formulario">Consultar <svg class="icon icon--arrow" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a>
+                                </div>
+                                <details class="dest-card__details">
+                                    <summary>Qué llevar y recomendaciones <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"></use></svg></summary>
+                                    <div class="dest-card__lists">
+                                        <div>
+                                            <h4>Qué llevar</h4>
+                                            <ul>
+                                                <li>Adaptador de enchufe europeo</li>
+                                                <li>Ropa cómoda y elegante</li>
+                                                <li>Calzado para caminar por ciudades históricas</li>
+                                                <li>Euros en efectivo y/o tarjeta internacional</li>
+                                            </ul>
+                                        </div>
+                                        <div>
+                                            <h4>Recomendaciones</h4>
+                                            <ul>
+                                                <li>Ideal para viajes culturales y románticos</li>
+                                                <li>Reservar excursiones adicionales con anticipación</li>
+                                                <li>Cuidar pertenencias en sitios turísticos</li>
+                                                <li>Aprender frases básicas en italiano puede ser útil</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+                        </article>
+
+                        <article class="dest-card" id="estadosUnidos" data-tipo="internacional" data-destino="Estados Unidos" data-reveal>
+                            <div class="dest-card__media">
+                                <img src="imagenes/destinosEstadosUnidos.jpeg" alt="Estatua de la Libertad con los rascacielos de Nueva York de fondo" width="474" height="266" loading="lazy" decoding="async">
+                                <div class="dest-card__badges">
+                                    <span class="badge badge--solid-internacional">Internacional</span>
+                                    <span class="badge badge--dias"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-clock"></use></svg> 11 días · 9 noches</span>
+                                </div>
+                            </div>
+                            <div class="dest-card__body">
+                                <p class="dest-card__loc"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-pin"></use></svg> América del Norte</p>
+                                <h3 class="dest-card__title">Estados Unidos</h3>
+                                <p class="dest-card__subtitle">Nueva York y Orlando</p>
+                                <p class="dest-card__desc"><strong>Actividades destacadas:</strong> Paseos por Times Square, Central Park, la Estatua de la Libertad y museos en Nueva York. En Orlando: parques de Disney, Universal Studios y compras en outlets.</p>
+                                <div class="dest-card__meta">
+                                    <div class="price">
+                                        <span class="price__label">Precio estimado</span>
+                                        <strong class="price__value">ARS 1.900.000</strong>
+                                        <span class="price__note">por persona</span>
+                                    </div>
+                                    <a class="btn btn--primary btn--sm" href="contactos.html?destino=Estados%20Unidos#formulario">Consultar <svg class="icon icon--arrow" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a>
+                                </div>
+                                <details class="dest-card__details">
+                                    <summary>Qué llevar y recomendaciones <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"></use></svg></summary>
+                                    <div class="dest-card__lists">
+                                        <div>
+                                            <h4>Qué llevar</h4>
+                                            <ul>
+                                                <li>Visa válida para EE. UU.</li>
+                                                <li>Dólares estadounidenses</li>
+                                                <li>Tarjeta de crédito o débito internacional</li>
+                                                <li>Ropa ligera y de verano</li>
+                                            </ul>
+                                        </div>
+                                        <div>
+                                            <h4>Recomendaciones</h4>
+                                            <ul>
+                                                <li>Ideal para viajes familiares o de compras</li>
+                                                <li>Visitar outlets y parques temáticos</li>
+                                                <li>Revisar el clima antes del viaje</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+                        </article>
+
+                        <article class="dest-card" id="japonCiudades" data-tipo="internacional" data-destino="Japón" data-reveal>
+                            <div class="dest-card__media">
+                                <img src="imagenes/destinosJapon.jpeg" alt="Templo tradicional japonés con el Monte Fuji de fondo" width="474" height="266" loading="lazy" decoding="async">
+                                <div class="dest-card__badges">
+                                    <span class="badge badge--solid-internacional">Internacional</span>
+                                    <span class="badge badge--dias"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-clock"></use></svg> 12 días · 10 noches</span>
+                                </div>
+                            </div>
+                            <div class="dest-card__body">
+                                <p class="dest-card__loc"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-pin"></use></svg> Asia Oriental</p>
+                                <h3 class="dest-card__title">Japón</h3>
+                                <p class="dest-card__subtitle">Tokio, Kioto y Osaka</p>
+                                <p class="dest-card__desc"><strong>Actividades destacadas:</strong> Templos y santuarios históricos, gastronomía japonesa, paseos en tren bala (Shinkansen), experiencia de ceremonia del té, barrios tecnológicos y tradicionales.</p>
+                                <div class="dest-card__meta">
+                                    <div class="price">
+                                        <span class="price__label">Precio estimado</span>
+                                        <strong class="price__value">ARS 2.600.000</strong>
+                                        <span class="price__note">por persona</span>
+                                    </div>
+                                    <a class="btn btn--primary btn--sm" href="contactos.html?destino=Jap%C3%B3n#formulario">Consultar <svg class="icon icon--arrow" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a>
+                                </div>
+                                <details class="dest-card__details">
+                                    <summary>Qué llevar y recomendaciones <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"></use></svg></summary>
+                                    <div class="dest-card__lists">
+                                        <div>
+                                            <h4>Qué llevar</h4>
+                                            <ul>
+                                                <li>Pasaporte con validez mayor a 6 meses</li>
+                                                <li>Zapatos fáciles de quitar (costumbre local)</li>
+                                                <li>Adaptador para enchufes tipo A/B</li>
+                                                <li>Yen japonés (no todos aceptan tarjeta)</li>
+                                                <li>Ropa cómoda y presentable</li>
+                                            </ul>
+                                        </div>
+                                        <div>
+                                            <h4>Recomendaciones</h4>
+                                            <ul>
+                                                <li>Ideal para viajeros curiosos y amantes de la cultura asiática</li>
+                                                <li>Respetar normas culturales (silencio en el transporte, quitarse el calzado)</li>
+                                                <li>Comprar el JR Pass antes del viaje</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+                        </article>
+
+                        <article class="dest-card" id="mexicoCiudad" data-tipo="internacional" data-destino="México" data-reveal>
+                            <div class="dest-card__media">
+                                <img src="imagenes/destinosMexico.jpeg" alt="Palacio de Bellas Artes y centro histórico de Ciudad de México" width="474" height="283" loading="lazy" decoding="async">
+                                <div class="dest-card__badges">
+                                    <span class="badge badge--solid-internacional">Internacional</span>
+                                    <span class="badge badge--dias"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-clock"></use></svg> 9 días · 7 noches</span>
+                                </div>
+                            </div>
+                            <div class="dest-card__body">
+                                <p class="dest-card__loc"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-pin"></use></svg> América del Norte</p>
+                                <h3 class="dest-card__title">México</h3>
+                                <p class="dest-card__subtitle">Ciudad de México, Cancún y Chichén Itzá</p>
+                                <p class="dest-card__desc"><strong>Actividades destacadas:</strong> Recorrido por el Zócalo y el Museo de Antropología en CDMX, días de playa en el Caribe mexicano, visita a las pirámides mayas de Chichén Itzá y parques temáticos.</p>
+                                <div class="dest-card__meta">
+                                    <div class="price">
+                                        <span class="price__label">Precio estimado</span>
+                                        <strong class="price__value">ARS 1.300.000</strong>
+                                        <span class="price__note">por persona</span>
+                                    </div>
+                                    <a class="btn btn--primary btn--sm" href="contactos.html?destino=M%C3%A9xico#formulario">Consultar <svg class="icon icon--arrow" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a>
+                                </div>
+                                <details class="dest-card__details">
+                                    <summary>Qué llevar y recomendaciones <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"></use></svg></summary>
+                                    <div class="dest-card__lists">
+                                        <div>
+                                            <h4>Qué llevar</h4>
+                                            <ul>
+                                                <li>Ropa de verano y traje de baño</li>
+                                                <li>Pesos mexicanos o dólares</li>
+                                                <li>Calzado cómodo para excursiones</li>
+                                            </ul>
+                                        </div>
+                                        <div>
+                                            <h4>Recomendaciones</h4>
+                                            <ul>
+                                                <li>Cuidar la hidratación por el calor</li>
+                                                <li>Excursión a Chichén Itzá altamente recomendada</li>
+                                                <li>Chequear si el hotel incluye actividades nocturnas o shows</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+                        </article>
+
+                        <article class="dest-card" id="brasil" data-tipo="internacional" data-destino="Brasil" data-reveal>
+                            <div class="dest-card__media">
+                                <img src="imagenes/destinosBrasil.jpg" alt="Vista del Cristo Redentor y la ciudad de Río de Janeiro desde el Corcovado" width="800" height="525" loading="lazy" decoding="async">
+                                <div class="dest-card__badges">
+                                    <span class="badge badge--solid-internacional">Internacional</span>
+                                    <span class="badge badge--dias"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-clock"></use></svg> 7 días · 6 noches</span>
+                                </div>
+                            </div>
+                            <div class="dest-card__body">
+                                <p class="dest-card__loc"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-pin"></use></svg> Sudeste de Brasil</p>
+                                <h3 class="dest-card__title">Brasil</h3>
+                                <p class="dest-card__subtitle">Búzios y Río de Janeiro</p>
+                                <p class="dest-card__desc"><strong>Actividades destacadas:</strong> Playas paradisíacas, paseo en escuna por islas, city tour en Río (Cristo Redentor, Pan de Azúcar), compras y vida nocturna.</p>
+                                <div class="dest-card__meta">
+                                    <div class="price">
+                                        <span class="price__label">Precio estimado</span>
+                                        <strong class="price__value">ARS 1.500.000</strong>
+                                        <span class="price__note">por persona</span>
+                                    </div>
+                                    <a class="btn btn--primary btn--sm" href="contactos.html?destino=Brasil#formulario">Consultar <svg class="icon icon--arrow" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a>
+                                </div>
+                                <details class="dest-card__details">
+                                    <summary>Qué llevar y recomendaciones <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"></use></svg></summary>
+                                    <div class="dest-card__lists">
+                                        <div>
+                                            <h4>Qué llevar</h4>
+                                            <ul>
+                                                <li>Ropa ligera y de baño</li>
+                                                <li>Reales brasileños (BRL)</li>
+                                                <li>Adaptador para enchufes tipo N</li>
+                                                <li>Sandalias y calzado de playa</li>
+                                            </ul>
+                                        </div>
+                                        <div>
+                                            <h4>Recomendaciones</h4>
+                                            <ul>
+                                                <li>Ideal para vacaciones relajadas y playas paradisíacas</li>
+                                                <li>Evitar llevar objetos de valor en zonas muy concurridas</li>
+                                                <li>Probar la caipiriña y la gastronomía local</li>
+                                                <li>Consultar con el guía sobre zonas seguras</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Estado vacío para la búsqueda -->
+                <div class="empty-state" data-empty hidden>
+                    <span class="empty-state__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#icon-search"></use></svg></span>
+                    <h3>No encontramos destinos con esos filtros</h3>
+                    <p>Probá con otro nombre, país o actividad, o volvé a mostrar todos los destinos disponibles.</p>
+                    <button class="btn btn--secondary" type="button" data-clear-filters>Limpiar filtros</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tablas de precios -->
+        <section class="section section--cream" id="paquetes" aria-labelledby="paquetes-titulo">
+            <div class="container" id="tablaPrincipal">
+                <div class="price-intro" data-reveal>
+                    <p class="eyebrow">Paquetes y precios</p>
+                    <h2 id="paquetes-titulo">Información sobre nuestros <em>paquetes turísticos</em></h2>
+                    <p>En las siguientes tablas vas a encontrar una selección de nuestros paquetes turísticos más populares, tanto nacionales como internacionales. Cada propuesta detalla el destino, la duración del viaje, los servicios incluidos (como vuelos, alojamiento, excursiones y traslados) y el precio estimado.</p>
+                    <p>Todos nuestros paquetes están diseñados para ofrecerte la mejor experiencia de viaje, con alojamientos seleccionados, asistencia personalizada y opciones flexibles para adaptar tu viaje a tus intereses y presupuesto. Te recomendamos reservar con anticipación para asegurar disponibilidad y acceder a promociones especiales.</p>
+                </div>
+
+                <div class="price-tables">
+                    <article class="price-group" id="tablaDePrecio" aria-labelledby="tabla-nacionales-titulo" data-reveal>
+                        <header class="price-group__head">
+                            <div>
+                                <span class="badge badge--nacional">Paquetes nacionales</span>
+                                <h3 id="tabla-nacionales-titulo">Por Argentina</h3>
+                            </div>
+                            <p>Precios estimados por persona · 6 propuestas</p>
+                        </header>
+                        <div class="table-scroll" role="region" aria-label="Tabla de paquetes nacionales" tabindex="0">
+                            <table class="price-table">
+                                <caption class="sr-only">Catálogo de paquetes nacionales: destino, duración, servicios incluidos y precio estimado por persona</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Destino</th>
+                                        <th scope="col">Días</th>
+                                        <th scope="col">Servicios incluidos</th>
+                                        <th scope="col">Precio estimado (ARS)</th>
+                                        <th scope="col">Consulta</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row" data-label="Destino">Córdoba</th>
+                                        <td class="cell-dias" data-label="Días">5 días / 4 noches</td>
+                                        <td data-label="Servicios incluidos">Alojamiento con desayuno, traslados, excursiones (Villa Carlos Paz, La Cumbrecita, Alta Gracia)</td>
+                                        <td class="cell-price" data-label="Precio estimado">ARS 750.000</td>
+                                        <td class="cell-action" data-label="Consulta"><a class="link-arrow" href="contactos.html?destino=C%C3%B3rdoba#formulario">Consultar <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row" data-label="Destino">Ushuaia</th>
+                                        <td class="cell-dias" data-label="Días">6 días / 5 noches</td>
+                                        <td data-label="Servicios incluidos">Vuelos ida y vuelta, hotel 3*, traslados, excursiones al Canal Beagle y Parque Nacional</td>
+                                        <td class="cell-price" data-label="Precio estimado">ARS 680.000</td>
+                                        <td class="cell-action" data-label="Consulta"><a class="link-arrow" href="contactos.html?destino=Ushuaia#formulario">Consultar <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row" data-label="Destino">Bariloche</th>
+                                        <td class="cell-dias" data-label="Días">6 días / 5 noches</td>
+                                        <td data-label="Servicios incluidos">Vuelos, alojamiento con desayuno, excursiones (Cerro Campanario, Circuito Chico)</td>
+                                        <td class="cell-price" data-label="Precio estimado">ARS 1.160.000</td>
+                                        <td class="cell-action" data-label="Consulta"><a class="link-arrow" href="contactos.html?destino=Bariloche%20y%20Villa%20La%20Angostura#formulario">Consultar <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row" data-label="Destino">Buenos Aires (CABA)</th>
+                                        <td class="cell-dias" data-label="Días">7 días / 6 noches</td>
+                                        <td data-label="Servicios incluidos">Vuelos, hotel céntrico, city tour, show de tango con cena, traslados</td>
+                                        <td class="cell-price" data-label="Precio estimado">ARS 960.000</td>
+                                        <td class="cell-action" data-label="Consulta"><a class="link-arrow" href="contactos.html?destino=Buenos%20Aires#formulario">Consultar <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row" data-label="Destino">Salta</th>
+                                        <td class="cell-dias" data-label="Días">6 días / 5 noches</td>
+                                        <td data-label="Servicios incluidos">Vuelos, hotel en el centro, city tour, excursión a Quebrada de Cafayate, traslados</td>
+                                        <td class="cell-price" data-label="Precio estimado">ARS 460.000</td>
+                                        <td class="cell-action" data-label="Consulta"><a class="link-arrow" href="contactos.html?destino=Salta#formulario">Consultar <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row" data-label="Destino">Jujuy</th>
+                                        <td class="cell-dias" data-label="Días">6 días / 5 noches</td>
+                                        <td data-label="Servicios incluidos">Vuelos, alojamiento en Tilcara o Purmamarca, excursión a Salinas Grandes y Quebrada de Humahuaca, traslados</td>
+                                        <td class="cell-price" data-label="Precio estimado">ARS 550.000</td>
+                                        <td class="cell-action" data-label="Consulta"><a class="link-arrow" href="contactos.html?destino=Jujuy#formulario">Consultar <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </article>
+
+                    <article class="price-group" aria-labelledby="tabla-internacionales-titulo" data-reveal>
+                        <header class="price-group__head">
+                            <div>
+                                <span class="badge badge--internacional">Paquetes internacionales</span>
+                                <h3 id="tabla-internacionales-titulo">Por el mundo</h3>
+                            </div>
+                            <p>Precios estimados por persona · 5 propuestas</p>
+                        </header>
+                        <div class="table-scroll" role="region" aria-label="Tabla de paquetes internacionales" tabindex="0">
+                            <table class="price-table">
+                                <caption class="sr-only">Catálogo de paquetes internacionales: destino, duración, servicios incluidos y precio estimado por persona</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Destino</th>
+                                        <th scope="col">Días</th>
+                                        <th scope="col">Servicios incluidos</th>
+                                        <th scope="col">Precio estimado (ARS)</th>
+                                        <th scope="col">Consulta</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row" data-label="Destino">Italia</th>
+                                        <td class="cell-dias" data-label="Días">10 días / 8 noches</td>
+                                        <td data-label="Servicios incluidos">Vuelos ida y vuelta, hoteles 3-4*, traslados, city tours (Roma, Florencia, Venecia), guía en español, desayunos</td>
+                                        <td class="cell-price" data-label="Precio estimado">ARS 1.700.000</td>
+                                        <td class="cell-action" data-label="Consulta"><a class="link-arrow" href="contactos.html?destino=Italia#formulario">Consultar <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row" data-label="Destino">Estados Unidos</th>
+                                        <td class="cell-dias" data-label="Días">11 días / 9 noches</td>
+                                        <td data-label="Servicios incluidos">Vuelos, hoteles en Nueva York y Orlando, traslados, asistencia al viajero, entradas a parques (opcional)</td>
+                                        <td class="cell-price" data-label="Precio estimado">ARS 1.900.000</td>
+                                        <td class="cell-action" data-label="Consulta"><a class="link-arrow" href="contactos.html?destino=Estados%20Unidos#formulario">Consultar <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row" data-label="Destino">Japón</th>
+                                        <td class="cell-dias" data-label="Días">12 días / 10 noches</td>
+                                        <td data-label="Servicios incluidos">Vuelos, JR Pass, hoteles, traslados, city tours (Tokio, Kioto, Osaka), guía local en español</td>
+                                        <td class="cell-price" data-label="Precio estimado">ARS 2.600.000</td>
+                                        <td class="cell-action" data-label="Consulta"><a class="link-arrow" href="contactos.html?destino=Jap%C3%B3n#formulario">Consultar <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row" data-label="Destino">México</th>
+                                        <td class="cell-dias" data-label="Días">9 días / 7 noches</td>
+                                        <td data-label="Servicios incluidos">Vuelos, hotel all-inclusive en Cancún o Riviera Maya, traslados, excursión a Chichén Itzá (opcional)</td>
+                                        <td class="cell-price" data-label="Precio estimado">ARS 1.300.000</td>
+                                        <td class="cell-action" data-label="Consulta"><a class="link-arrow" href="contactos.html?destino=M%C3%A9xico#formulario">Consultar <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row" data-label="Destino">Brasil</th>
+                                        <td class="cell-dias" data-label="Días">7 días / 6 noches</td>
+                                        <td data-label="Servicios incluidos">Vuelos ida y vuelta, hotel en Río de Janeiro o Búzios, traslados, city tour (Cristo Redentor y Pan de Azúcar), desayunos</td>
+                                        <td class="cell-price" data-label="Precio estimado">ARS 1.500.000</td>
+                                        <td class="cell-action" data-label="Consulta"><a class="link-arrow" href="contactos.html?destino=Brasil#formulario">Consultar <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </article>
+                </div>
+
+                <p class="price-note">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-info"></use></svg>
+                    <span>Los precios son estimados, por persona y en pesos argentinos (ARS), e incluyen impuestos salvo indicación contraria. Pueden variar según temporada, disponibilidad y servicios contratados. Te enviamos el presupuesto actualizado antes de confirmar cualquier reserva.</span>
+                </p>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta-wrap" aria-labelledby="cta-destinos-titulo">
+            <div class="container">
+                <div class="cta-band" data-reveal>
+                    <div>
+                        <p class="eyebrow eyebrow--light">¿No encontrás tu destino ideal?</p>
+                        <h2 id="cta-destinos-titulo">Armamos tu viaje <em>a medida.</em></h2>
+                        <p>Lunas de miel, viajes familiares, escapadas o viajes corporativos: contanos qué tenés en mente y diseñamos una propuesta para vos.</p>
+                    </div>
+                    <div class="cta-band__actions">
+                        <a class="btn btn--primary btn--lg" href="contactos.html#formulario">Pedir presupuesto <svg class="icon icon--arrow" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a>
+                        <a class="btn btn--ghost-light btn--lg" href="index.html#que-hacemos">Conocer servicios</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a class="brand" href="index.html" aria-label="Vacday — Ir al inicio">
+                    <img class="brand__logo" src="imagenes/logoVacday.png" alt="Logo de Vacday" width="160" height="131" loading="lazy">
+                </a>
+                <p>Agencia de turismo integral en La Pampa, Argentina. Conectamos La Pampa con el mundo, y el mundo con vos.</p>
+                <div class="footer-social">
+                    <span class="footer-title">Seguinos</span>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/UNAHUR" target="_blank" rel="noopener noreferrer" aria-label="Facebook de UNAHUR (se abre en una pestaña nueva)">
+                            <img src="imagenes/facebookTransparente.png" alt="" width="60" height="60" loading="lazy">
+                        </a>
+                        <a href="https://www.instagram.com/unahurlingham/?utm_source=ig_web_button_share_sheet" target="_blank" rel="noopener noreferrer" aria-label="Instagram de UNAHUR (se abre en una pestaña nueva)">
+                            <img src="imagenes/instragramTransparente.png" alt="" width="60" height="60" loading="lazy">
+                        </a>
+                        <a class="social-link--wide" href="https://unahur.edu.ar/institucional/" target="_blank" rel="noopener noreferrer" aria-label="Universidad Nacional de Hurlingham (se abre en una pestaña nueva)">
+                            <img src="imagenes/universidadHurlinghamLogo.png" alt="" width="180" height="55" loading="lazy">
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <nav aria-label="Enlaces del sitio">
+                <h2 class="footer-title">Explorar</h2>
+                <ul class="footer-links">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="index.html#quienes-somos">¿Quiénes somos?</a></li>
+                    <li><a href="index.html#que-hacemos">¿Qué hacemos?</a></li>
+                    <li><a href="index.html#testimonios">Testimonios</a></li>
+                    <li><a href="destinos.html">Destinos</a></li>
+                    <li><a href="destinos.html#paquetes">Paquetes y precios</a></li>
+                    <li><a href="contactos.html">Contacto y reservas</a></li>
+                </ul>
+            </nav>
+
+            <div>
+                <h2 class="footer-title">Destinos destacados</h2>
+                <ul class="footer-links">
+                    <li><a href="destinos.html#bariloche">Bariloche y Villa La Angostura</a></li>
+                    <li><a href="destinos.html#ushuaia">Ushuaia</a></li>
+                    <li><a href="destinos.html#buenosAiresCiudad">Buenos Aires</a></li>
+                    <li><a href="destinos.html#italiaTour">Italia</a></li>
+                    <li><a href="destinos.html#japonCiudades">Japón</a></li>
+                    <li><a href="destinos.html#brasil">Brasil</a></li>
                 </ul>
             </div>
-            <section class="casilla">
-                <article id="lugaresNacionales">
-                    <h3>VACACIONES NACIONALES A LAS CUALES PODES DISFRUTAR!</h3>
-                    <p>Explorar Argentina es redescubrir paisajes únicos, culturas diversas y tradiciones que nos llenan de orgullo. Desde las sierras cordobesas hasta la magia del sur patagónico, pasando por los colores del norte y el ritmo de las grandes ciudades, unas vacaciones nacionales son la excusa perfecta para conectarte con lo auténtico. Con propuestas para todos los gustos y edades, viajar por el país no solo es accesible, sino también una experiencia inolvidable. En Vacday, te ofrecemos paquetes pensados para que disfrutes lo mejor de cada rincón de Argentina con comodidad y tranquilidad.</p>
-                    <ul>
-                        <li id="saltaJujuy">
-                                <span id="tituloListado">Salta y Jujuy - Norte Argentino</span>
-                                <p><strong>Ubicación:</strong>Noroeste de Argentina.<br>
-                                <strong>Actividades destacadas:</strong>Recorrido por la Quebrada de Humahuaca, visita a Purmamarca y su Cerro de los Siete Colores, city tour por Salta, excursión a Cafayate con degustación de vinos y caminatas por los Valles Calchaquíes.<br>
-                                <strong>Duración:</strong> 6 días / 5 noches.<br>
-                                <strong>Precio estimado: </strong>ARS$460.000 o ARS$550.000 por persona y segun el destino.</p><br>
-                                <img src="imagenes/destinosSaltaJujuy.jpeg" alt="logo de Salta y Jujuy - Norte Argentino" height="200" width="350"><br>
-                                <ol><span id="listaQuellevar">¿Qué llevar?</span>
-                                    <li>Ropa ligera para el día</li>
-                                    <li>Gorro y anteojos de sol</li>
-                                    <li>Protector solar</li>
-                                    <li>Zapatos cómodos</li>
-                                </ol>
-                                <br>
-                                <ul><span id="listaRecomendaciones">Recomendaciones</span>
-                                    <li>Altamente recomendado para viajeros culturales</li>
-                                    <li>Comprar artesanías locales</li>
-                                    <li>Ideal para amantes del vino (zona de bodegas)</li>
-                                    <li>Tener en cuenta la altura (puede causar mareos leves)</li>
-                                    <li>Aprovechar para tomar fotos de paisajes únicos</li>
-                                </ul>
-                        </li>
-                        <br>
-                        <li id="bariloche">
-                                <span id="tituloListado">Bariloche y Villa La Angostura - Patagonia</span>
-                                <p><strong>Ubicación:</strong> Región Andina, provincia de Río Negro y Neuquén.<br>
-                                <strong>Actividades destacadas:</strong>Navegación por el Lago Nahuel Huapi, excursión al Cerro Catedral, Circuito Chico, caminatas por el Bosque de Arrayanes, gastronomía patagónica.<br>
-                                <strong>Duración:</strong> 6 días / 5 noches.<br>
-                                <strong>Precio estimado:</strong>ARS$1.160.000 por persona.</p><br>
-                                <img src="imagenes/destinosBarilocheAngostura.jpeg" alt="logo de Bariloche y Villa La Angostura - Patagonia" height="200" width="350"><br>
-                                <ol><span id="listaQueLlevar">¿Qué llevar?</span>
-                                    <li>Ropa de abrigo</li>
-                                    <li>Calzado cómodo e impermeable</li>
-                                    <li>Cámara fotográfica</li>
-                                    <li>Manteca de cacao y protector solar</li>
-                                    <li>Documento de identidad</li>
-                                </ol>
-                                <br>
-                                <ul><span id="listaRecomendaciones">Recomendaciones</span>
-                                    <li>Actividad ideal todo el año (invierno o verano)</li>
-                                    <li>Probar chocolates artesanales</li>
-                                    <li>Llevar abrigo aún en verano, noches frías</li>
-                                </ul>
-                        </li>
-                        <br>
-                        <li id="cordoba">
-                                <span id="tituloListado">Córdoba - Sierras y cultura serrana</span>
-                                <p><strong>Ubicación:</strong> Centro del país<br>
-                                <strong> Actividades destacadas:</strong> Caminatas por el Cerro Uritorco, visita a Villa Carlos Paz, recorrido por pueblos históricos como La Cumbrecita y Alta Gracia, degustación de salames en Colonia Caroya y vinos regionales.<br>
-                                <strong>Duración:</strong> 5 días / 4 noches<br>
-                                <strong>Precio estimado:</strong> ARS$750.000 por persona</p><br>
-                                <img src="imagenes/destinosCordoba.jpg" alt="logo de Córdoba - Sierras y cultura serrana" height="200" width="350"><br>
-                                <ol><span id="listaQueLlevar">¿Qué llevar?</span>
-                                    <li>Ropa cómoda para caminatas</li>
-                                    <li>Calzado deportivo</li>
-                                    <li>Protector solar</li>
-                                    <li>Cámara o celular con espacio</li>
-                                    <li>Ropa de abrigo liviana (según temporada)</li>
-                                </ol>
-                                <br>
-                                <ul><span id="listaRecomendaciones">Recomendaciones</span>
-                                    <li>Consultar clima antes del viaje</li>
-                                    <li>Hidratarse durante excursiones</li>
-                                    <li>Ideal para viajes culturales y de relax</li>
-                                    <li>Probar comida regional (empanadas, cabrito, alfajores)</li>
-                                </ul>
-                        </li>
-                        <br>
-                        <li id="ushuaia">
-                                <span id="tituloListado">Ushuaia - Fin del mundo y naturaleza extrema</span>
-                                <p><strong>Ubicación:</strong>Provincia de Tierra del Fuego, sur del país<br>
-                                <strong>Actividades destacadas:</strong> Navegación por el Canal Beagle, visita al Parque Nacional Tierra del Fuego, excursión al Glaciar Martial, paseo en tren del fin del mundo, gastronomía fueguina (centolla y cordero patagónico).<br>
-                                <strong>Duración:</strong>6 días / 5 noches<br>
-                                <strong>Precio estimado:</strong>ARS$680.000 por persona</p><br>
-                                <img src="imagenes/destinosUshuaia.jpg" alt="logo de Ushuaia - Fin del mundo y naturaleza extrema" height="200" width="350"><br>
-                                <ol><span id="listaQueLlevar">¿Qué llevar?</span>
-                                    <li>Ropa térmica e impermeable</li>
-                                    <li>Calzado de trekking</li>
-                                    <li>Guantes, bufanda y gorro</li>
-                                    <li>Mochila pequeña para excursiones</li>
-                                    <li>Lentes de sol</li>
-                                </ol>
-                                <br>
-                                <ul><span id="listaRecomendaciones">Recomendaciones</span>
-                                    <li>Ideal para amantes de la naturaleza y la nieve</li>
-                                    <li>Tener batería extra o powerbank para dispositivos</li>
-                                    <li>Llevar efectivo (algunos lugares no aceptan tarjeta)</li>
-                                </ul>
-                        </li>
-                        <br>
-                        <li id="buenosAiresCiudad">
-                            <span id="tituloListado">Ciudad Autónoma de Buenos Aires - Cultura, historia y gastronomía</span>
-                            <div class="ciudadBuenosAires">
-                                <p><strong>Ubicación:</strong>Capital Federal<br>
-                                <strong>Actividades destacadas:</strong>Visita guiada por el Casco Histórico (Casa Rosada, Cabildo, Plaza de Mayo), recorrido por barrios icónicos como San Telmo, La Boca y Recoleta, espectáculos de tango, shopping y circuitos gastronómicos.<br>
-                                <strong>Duración:</strong>7 días / 6 noches<br>
-                                <strong>Precio estimado:</strong> ARS 960.000 por persona</p><br>
-                                <img src="imagenes/destinoBuenosAiresTurismo.jpg" alt="logo de Ciudad Autónoma de Buenos Aires - Cultura, historia y gastronomía" height="200" width="350"><br>
-                                <ol><span id="listaQueLlevar">¿Qué llevar?</span>
-                                    <li>Ropa urbana y cómoda</li>
-                                    <li>Calzado para caminatas</li>
-                                    <li>Celular con datos o mapas offline</li>
-                                    <li>Cargador portátil</li>
-                                    <li>DNI o pasaporte</li>
-                                </ol>
-                                <br>
-                                <ul><span id="listaRecomendaciones">Recomendaciones</span>
-                                    <li>Llevar calzado cómodo para city tours</li>
-                                    <li>Ideal para actividades culturales y compras</li>
-                                    <li>Cuidar pertenencias en zonas turísticas</li>
-                                </ul>
-                        </li>
-                    </ul>
-                </article>
-            </section>
-            <br>
-        </main>
-        <aside>
-            <article id="lugaresInternacionales">
-                <h3>VACACIONES INTERNACIONALES DE LAS QUE NO TE PUEDES PERDER!</h3>
-                <p>Viajar al exterior es abrir la puerta a nuevas culturas, idiomas y paisajes que amplían tu horizonte. Ya sea recorriendo ciudades emblemáticas, relajándote en playas exóticas o sumergiéndote en la historia y gastronomía de otros países, las vacaciones internacionales representan una experiencia transformadora. En Vacday, te acompañamos en cada paso para que vivas el mundo sin preocupaciones: con vuelos, alojamientos y actividades cuidadosamente organizadas, tu única tarea será disfrutar de una aventura inolvidable.</p>
-                <ul>
-                    <li id="italiaTour">
-                        <span id="tituloListado">Italia - Tour Roma, Florencia y Venecia</span>
-                        <p><strong>Ubicación:</strong>Europa Occidental<br>
-                        <strong>Actividades destacadas:</strong>Recorrida por el Coliseo y el Vaticano en Roma, paseo por la Galería Uffizi y el Duomo de Florencia, navegación por los canales de Venecia en góndola, degustación de vinos y platos típicos italianos.<br>
-                        <strong>Duración:</strong>10 días / 8 noches <br>
-                        <strong>Precio estimado:</strong>ARS$1.700.000 por persona <br></p><br>
-                        <img src="imagenes/destinosItalia.png" alt="logo de Italia - Tour Roma, Florencia y Venecia" height="200" width="350"><br>
-                        <ol><span id="listaQueLlevar">¿Qué llevar?</span>
-                            <li>Adaptador de enchufe europeo</li>
-                            <li>Ropa cómoda y elegante</li>
-                            <li>Calzado para caminar por ciudades históricas</li>
-                            <li>Euros en efectivo y/o tarjeta internacional</li>
-                        </ol>
-                        <br>
-                        <ul><span id="listaRecomendaciones">Recomendaciones</span>
-                            <li>Ideal para viajes culturales y románticos</li>
-                            <li>Reservar excursiones adicionales con anticipación</li>
-                            <li>Cuidar pertenencias en sitios turísticos</li>
-                            <li>Aprender frases básicas en italiano puede ser útil</li>
-                        </ul>
-                    </li>
-                    <br>
-                    <li id="estadosUnidos">
-                        <span id="tituloListado">Estados Unidos - Nueva York y Orlando</span>
-                        <p><strong>Ubicación:</strong>América del Norte<br>
-                        <strong>Actividades destacadas:</strong>Paseos por Times Square, Central Park, Estatua de la Libertad y museos en Nueva York. En Orlando: parques de Disney, Universal Studios y compras en outlets.<br>
-                        <strong>Duración:</strong>11 días / 9 noches<br>
-                        <strong>Precio estimado:</strong>ARS$1900.000 por persona<br></p><br>
-                        <img src="imagenes/destinosEstadosUnidos.jpeg" alt="logo de Estados Unidos - Nueva York y Orlando" height="200" width="350"><br>
-                        <ol><span id="listaQueLlevar">¿Qué llevar?</span>
-                            <li>Visa válida para EE. UU.</li>
-                            <li>Dólares estadounidenses</li>
-                            <li>Tarjeta de crédito o débito internacional</li>
-                            <li>Ropa ligera y de verano</li>
-                        </ol>
-                        <br>
-                        <ul><span id="listaRecomendaciones">Recomendaciones</span>
-                            <li>Ideal para viajes familiares o de compras</li>
-                            <li>Visitar outlets y parques temáticos</li>
-                            <li>Revisar el clima antes del viaje</li>
-                        </ul>
-                    </li>
-                    <br>
-                    <li id="japonCiudades">
-                        <span id="tituloListado">Japón - Tokio, Kioto y Osaka</span>
-                        <p><strong>Ubicación: Asia Oriental</strong><br>
-                        <strong>Actividades destacadas:</strong> Templos y santuarios históricos, gastronomía japonesa, paseos en tren bala (Shinkansen), experiencia de ceremonia del té, barrios tecnológicos y tradicionales.<br>
-                        <strong>Precio estimado:</strong>ARS$2.600.000 por persona</p><br>
-                        <strong>Duración:</strong> 12 días / 10 noches<br></p><br>
-                        <img src="imagenes/destinosJapon.jpeg" alt="logo de Japón - Tokio, Kioto y Osaka" height="200" width="350"><br>
-                        <ol><span id="listaQueLlevar">¿Qué llevar?</span>
-                            <li>Pasaporte con validez mayor a 6 meses</li>
-                            <li>Zapatos fáciles de quitar (costumbre local)</li>
-                            <li>Adaptador para enchufes tipo A/B</li>
-                            <li>Yen japonés (no todos aceptan tarjeta)</li>
-                            <li>Ropa cómoda y presentable</li>
-                        </ol>
-                        <br>
-                        <ul><span id="listaRecomendaciones">Recomendaciones</span>
-                            <li>Ideal para viajeros curiosos y amantes de la cultura asiática</li>
-                            <li>Respetar normas culturales (silencio en transporte, quitarse calzado)</li>
-                            <li>Comprar el JR Pass antes del viaje</li>
-                        </ul>
-                    </li>
-                    <br>
-                    <li id="mexicoCiudad">
-                        <span id="tituloListado">México - Ciudad de México, Cancún y Chichén Itzá</span>
-                        <p><strong>Ubicación: </strong>América del Norte<br>
-                        <strong>Actividades destacadas:</strong> Recorrido por el Zócalo y el Museo de Antropología en CDMX, días de playa en el Caribe mexicano, visita a pirámides mayas en Chichén Itzá y parques temáticos.<br>
-                        <strong>Duración:</strong> 9 días / 7 noches<br>
-                        <strong>Precio estimado:</strong>ARS$1.300.000 por persona<br></p><br>
-                        <img src="imagenes/destinosMexico.jpeg" alt="logo de México - Ciudad de México, Cancún y Chichén Itzá" height="200" width="350"><br>
-                        <ol><span id="listaQueLlevar">¿Qué llevar?</span>
-                            <li>Ropa de verano y traje de baño</li>
-                            <li>Pesos mexicanos o dólares</li>
-                            <li>Calzado cómodo para excursiones</li>
-                        </ol>
-                        <br>
-                        <ul><span id="listaRecomendaciones">Recomendaciones</span>
-                            <li>Cuidar hidratación por el calor</li>
-                            <li>Excursión a Chichén Itzá altamente recomendada</li>
-                            <li>Chequear si el hotel incluye actividades nocturnas o shows</li>
-                        </ul>
-                    </li>
-                    <br>
-                    <li id="brasil">
-                        <span id="tituloListado">Brasil - Búzios y Río de Janeiro</span>
-                        <p><strong>Ubicación:</strong> Sudeste de Brasil.<br>
-                        <strong>Actividades destacadas:</strong> Playas paradisíacas, paseo en escuna por islas, city tour en Río (Cristo Redentor, Pan de Azúcar), compras y vida nocturna.<br>
-                        <strong>Precio estimado:</strong>ARS$1.500.000 por persona</p><br>
-                        <img src="imagenes/destinosBrasil.jpg" alt="logo de Brasil - Búzios y Río de Janeiro" height="200" width="350"><br>
-                        <ol><span id="listaQueLlevar">¿Qué llevar?</span>
-                            <li>Ropa ligera y de baño</li>
-                            <li>Reales brasileños (BRL)</li>
-                            <li>Adaptador para enchufes tipo N</li>
-                            <li>Sandalias y calzado de playa</li>
-                        </ol>
-                        <br>
-                        <ul><span id="listaRecomendaciones">Recomendaciones</span>
-                            <li>Ideal para vacaciones relajadas y playas paradisíacas</li>
-                            <li>Evitar llevar objetos de valor en zonas muy concurridas</li>
-                            <li>Probar la caipirinha y gastronomía local</li>
-                            <li>Consultar con guía sobre zonas seguras</li>
-                        </ul>
-                    </li>
-                </ul>    
-            </article>
-        </aside>
-    </div>
-    <br>
-    <section id="tablaPrincipal">
-        <h3><span id="paquetesTuristicos">Información sobre nuestros paquetes turísticos</span></h3>
-        <p>En la siguiente tabla vas a encontrar una selección de nuestros paquetes turísticos más populares, tanto nacionales como internacionales. Cada propuesta detalla el destino, la duración del viaje, los servicios incluidos (como vuelos, alojamiento, excursiones y traslados), y el precio estimado. Estos valores son por persona e incluyen impuestos, a menos que se indique lo contrario.
-        Todos nuestros paquetes están diseñados para ofrecerte la mejor experiencia de viaje, con alojamientos seleccionados, asistencia personalizada y opciones flexibles para que puedas adaptar tu viaje a tus intereses y presupuesto.
-        Te recomendamos reservar con anticipación para asegurar disponibilidad y acceder a promociones especiales. Ante cualquier duda o consulta, nuestro equipo de Vacday está listo para ayudarte.</p>
-        <article id="tablaDePrecio">
-            <div class="tablaPaquetesNacionales">
-                <table border="1">
-                    <caption>Catálogo de paquetes <span>NACIONALES!</span></caption>
-                    <thead>
-                        <tr>
-                        <th>Destino</th>
-                        <th>Días</th>
-                        <th>Servicios Incluidos</th>
-                        <th>Precio Estimado (ARS)</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                        <td>Córdoba</td>
-                        <td>5 días / 4 noches</td>
-                        <td>Alojamiento con desayuno, traslados, excursiones (Villa Carlos Paz, La Cumbrecita, Alta Gracia)</td>
-                        <td>ARS$750.000</td>
-                        </tr>
-                        <tr>
-                        <td>Ushuaia</td>
-                        <td>6 días / 5 noches</td>
-                        <td>Vuelos ida y vuelta, hotel 3*, traslados, excursiones al Canal Beagle y Parque Nacional</td>
-                        <td>ARS$680.000</td>
-                        </tr>
-                        <tr>
-                        <td>Bariloche</td>
-                        <td>6 días / 5 noches</td>
-                        <td>Vuelos, alojamiento con desayuno, excursiones (Cerro Campanario, Circuito Chico)</td>
-                        <td>ARS$1.160.000</td>
-                        </tr>
-                        <tr>
-                        <td>Buenos Aires (CABA)</td>
-                        <td>7 días / 6 noches</td>
-                        <td>Vuelos, Hotel céntrico, city tour, show de tango con cena, traslados</td>
-                        <td>ARS$960.000</td>
-                        </tr>
-                        <tr>
-                        <td>Salta</td>
-                        <td>6 días / 5 noches</td>
-                        <td>Vuelos, hotel en el centro, city tour, excursión a Quebrada de Cafayate, traslados</td>
-                        <td>ARS$460.000</td>
-                        </tr>
-                        <tr>
-                        <td>Jujuy</td>
-                        <td>6 días / 5 noches</td>
-                        <td>Vuelos, alojamiento en Tilcara o Purmamarca, excursión a Salinas Grandes y Quebrada de Humahuaca, traslados</td>
-                        <td>ARS$550.000</td>
-                        </tr>
-                    </tbody>
-                </table>
+
+            <div>
+                <h2 class="footer-title">Contacto</h2>
+                <ul class="footer-contact">
+                    <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-mail"></use></svg> <a href="mailto:gestionestudiantil@unahur.edu.ar">gestionestudiantil@unahur.edu.ar</a></li>
+                    <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-phone"></use></svg> <span>11 xxxx-xxxx</span></li>
+                    <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-clock"></use></svg> <span>Horario de atención: 8:30 a 18:30 h</span></li>
+                    <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-pin"></use></svg> <span>La Pampa, Argentina</span></li>
+                </ul>
+                <div class="footer-audio">
+                    <span class="footer-title" id="audio-label">Música ambiental</span>
+                    <audio controls preload="none" aria-labelledby="audio-label">
+                        <source src="audio/audioAmbientalVacday.m4a" type="audio/mp4">
+                        Tu navegador no admite la reproducción de audio HTML5. Podés <a href="audio/audioAmbientalVacday.m4a">descargar el audio</a>.
+                    </audio>
+                </div>
             </div>
-        </article>
-        <br>
-        <hr>
-        <br>
-        <div class="tablaPaquetesInternacionales">
-            <table border="1">
-                <caption>Catálogo de paquetes de viajes <span>INTERNACIONALES!</span></caption>
-                <thead>
-                    <tr>
-                    <th>Destino</th>
-                    <th>Días</th>
-                    <th>Servicios Incluidos</th>
-                    <th>Precio Estimado (ARS)</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                    <td>Italia</td>
-                    <td>10 días | 8 noches</td>
-                    <td>Vuelos ida y vuelta, hoteles 3-4*, traslados, city tours (Roma, Florencia, Venecia), guía en español, desayunos</td>
-                    <td>ARS$1.700.000</td>
-                    </tr>
-                    <tr>
-                    <td>Estados Unidos</td>
-                    <td>11 días | 9 noches</td>
-                    <td>Vuelos, hotel en Miami u Orlando, traslados, asistencia al viajero, entradas a parques (opcional)</td>
-                    <td>ARS$1.900.000</td>
-                    </tr>
-                    <tr>
-                    <td>Japón</td>
-                    <td>12 días | 10 noches</td>
-                    <td>Vuelos, JR Pass, hoteles, traslados, city tours (Tokio, Kioto, Osaka), guía local en español</td>
-                    <td>ARS$2.600.000</td>
-                    </tr>
-                    <tr>
-                    <td>México</td>
-                    <td>6 días | 5 noches</td>
-                    <td>Vuelos, hotel all-inclusive en Cancún o Riviera Maya, traslados, excursión a Chichén Itzá (opcional)</td>
-                    <td>ARS$1.300.000</td>
-                    </tr>
-                    <tr>
-                    <td>Brasil</td>
-                    <td>7 días | 6 noches</td>
-                    <td>Vuelos, hotel all-inclusive en Cancún o Riviera Maya, traslados, excursión a Chichén Itzá (opcional)</td>
-                    <td>ARS$ 1.500.000</td>
-                    </tr>
-                </tbody>
-            </table>
         </div>
-    </section>
-    <footer>
-        <pre>Autor:Eric Gabriel Castillo <br>Comisión 6</pre>
+
+        <div class="container footer-bottom">
+            <p>© <span data-year>2026</span> Vacday · Agencia de turismo. Todos los derechos reservados.</p>
+            <p>Proyecto académico: <strong>Eric Gabriel Castillo</strong> · Comisión 6 · UNAHUR</p>
+        </div>
     </footer>
+
+    <button class="to-top" type="button" aria-label="Volver arriba" data-to-top>
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up"></use></svg>
+    </button>
 </body>
+
 </html>

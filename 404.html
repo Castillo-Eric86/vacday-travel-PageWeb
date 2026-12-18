@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com https://www.google.com; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="description" content="La página que buscás no existe o cambió de dirección. Volvé al inicio de Vacday o explorá nuestros destinos.">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#fbf7f0">
+    <title>Página no encontrada (404) | Vacday</title>
+
+    <link rel="icon" type="image/png" href="imagenes/favicon.png">
+    <link rel="apple-touch-icon" href="imagenes/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="preload" href="fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+</head>
+
+<body class="page-404">
+    <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+    <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+        <symbol id="icon-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+        <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+        <symbol id="icon-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+        <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+        <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+        <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+        <symbol id="icon-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></symbol>
+        <symbol id="icon-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12Z"/></symbol>
+    </svg>
+
+    <header class="site-header" data-header>
+        <div class="container site-header__inner">
+            <a class="brand" href="index.html" aria-label="Vacday — Ir al inicio">
+                <img class="brand__logo" src="imagenes/logoVacday.png" alt="Logo de Vacday, agencia de turismo" width="160" height="131">
+                <span class="brand__tag">Agencia de<br>viajes</span>
+            </a>
+
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir menú de navegación" data-nav-toggle>
+                <svg class="icon icon--open" aria-hidden="true" focusable="false"><use href="#icon-menu"></use></svg>
+                <svg class="icon icon--close" aria-hidden="true" focusable="false"><use href="#icon-x"></use></svg>
+            </button>
+
+            <nav class="site-nav" id="primary-nav" aria-label="Navegación principal" data-nav>
+                <ul class="site-nav__list">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="destinos.html">Destinos</a></li>
+                    <li><a href="contactos.html">Contacto</a></li>
+                </ul>
+                <a class="btn btn--primary btn--sm site-nav__cta" href="contactos.html#formulario">Planificá tu viaje</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="contenido">
+        <section class="error-page" aria-labelledby="error-title">
+            <div class="container">
+                <p class="error-page__code" aria-hidden="true">404</p>
+                <p class="eyebrow eyebrow--center">Extraviados en el camino</p>
+                <h1 id="error-title">Parece que esta página <em>no está en nuestro mapa.</em></h1>
+                <p>Puede que el enlace haya cambiado o que la dirección esté mal escrita. Volvé al inicio y seguimos planificando tu próximo viaje.</p>
+                <div class="error-page__actions">
+                    <a class="btn btn--primary btn--lg" href="index.html">Volver al inicio <svg class="icon icon--arrow" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a>
+                    <a class="btn btn--ghost btn--lg" href="destinos.html">Explorar destinos</a>
+                    <a class="btn btn--ghost btn--lg" href="contactos.html#formulario">Contactarnos</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a class="brand" href="index.html" aria-label="Vacday — Ir al inicio">
+                    <img class="brand__logo" src="imagenes/logoVacday.png" alt="Logo de Vacday" width="160" height="131" loading="lazy">
+                </a>
+                <p>Agencia de turismo integral en La Pampa, Argentina. Conectamos La Pampa con el mundo, y el mundo con vos.</p>
+                <div class="footer-social">
+                    <span class="footer-title">Seguinos</span>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/UNAHUR" target="_blank" rel="noopener noreferrer" aria-label="Facebook de UNAHUR (se abre en una pestaña nueva)">
+                            <img src="imagenes/facebookTransparente.png" alt="" width="60" height="60" loading="lazy">
+                        </a>
+                        <a href="https://www.instagram.com/unahurlingham/?utm_source=ig_web_button_share_sheet" target="_blank" rel="noopener noreferrer" aria-label="Instagram de UNAHUR (se abre en una pestaña nueva)">
+                            <img src="imagenes/instragramTransparente.png" alt="" width="60" height="60" loading="lazy">
+                        </a>
+                        <a class="social-link--wide" href="https://unahur.edu.ar/institucional/" target="_blank" rel="noopener noreferrer" aria-label="Universidad Nacional de Hurlingham (se abre en una pestaña nueva)">
+                            <img src="imagenes/universidadHurlinghamLogo.png" alt="" width="180" height="55" loading="lazy">
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <nav aria-label="Enlaces del sitio">
+                <h2 class="footer-title">Explorar</h2>
+                <ul class="footer-links">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="index.html#quienes-somos">¿Quiénes somos?</a></li>
+                    <li><a href="index.html#que-hacemos">¿Qué hacemos?</a></li>
+                    <li><a href="destinos.html">Destinos</a></li>
+                    <li><a href="destinos.html#paquetes">Paquetes y precios</a></li>
+                    <li><a href="contactos.html">Contacto y reservas</a></li>
+                </ul>
+            </nav>
+
+            <div>
+                <h2 class="footer-title">Destinos destacados</h2>
+                <ul class="footer-links">
+                    <li><a href="destinos.html#bariloche">Bariloche y Villa La Angostura</a></li>
+                    <li><a href="destinos.html#ushuaia">Ushuaia</a></li>
+                    <li><a href="destinos.html#buenosAiresCiudad">Buenos Aires</a></li>
+                    <li><a href="destinos.html#italiaTour">Italia</a></li>
+                    <li><a href="destinos.html#japonCiudades">Japón</a></li>
+                    <li><a href="destinos.html#brasil">Brasil</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h2 class="footer-title">Contacto</h2>
+                <ul class="footer-contact">
+                    <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-mail"></use></svg> <a href="mailto:gestionestudiantil@unahur.edu.ar">gestionestudiantil@unahur.edu.ar</a></li>
+                    <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-phone"></use></svg> <span>11 xxxx-xxxx</span></li>
+                    <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-clock"></use></svg> <span>Horario de atención: 8:30 a 18:30 h</span></li>
+                    <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-pin"></use></svg> <span>La Pampa, Argentina</span></li>
+                </ul>
+                <div class="footer-audio">
+                    <span class="footer-title" id="audio-label">Música ambiental</span>
+                    <audio controls preload="none" aria-labelledby="audio-label">
+                        <source src="audio/audioAmbientalVacday.m4a" type="audio/mp4">
+                        Tu navegador no admite la reproducción de audio HTML5. Podés <a href="audio/audioAmbientalVacday.m4a">descargar el audio</a>.
+                    </audio>
+                </div>
+            </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <p>© <span data-year>2026</span> Vacday · Agencia de turismo. Todos los derechos reservados.</p>
+            <p>Proyecto académico: <strong>Eric Gabriel Castillo</strong> · Comisión 6 · UNAHUR</p>
+        </div>
+    </footer>
+
+    <button class="to-top" type="button" aria-label="Volver arriba" data-to-top>
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up"></use></svg>
+    </button>
+</body>
+
+</html>

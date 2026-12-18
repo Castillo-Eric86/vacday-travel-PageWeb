@@ -1,100 +1,413 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-AR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Consultas y Reservas | Vacday</title>
-    <link rel="stylesheet" href="css/styleContactos.css">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com https://www.google.com; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="description" content="Contactate con Vacday para planificar tu viaje: formulario de consulta o pre-reserva, información de contacto, preguntas frecuentes y política de privacidad.">
+    <meta name="theme-color" content="#0a2342">
+    <title>Contacto y reservas | Vacday</title>
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:site_name" content="Vacday">
+    <meta property="og:title" content="Contacto y reservas | Vacday">
+    <meta property="og:description" content="Contanos a dónde querés viajar y te preparamos una propuesta a medida.">
+
+    <link rel="icon" type="image/png" href="imagenes/favicon.png">
+    <link rel="apple-touch-icon" href="imagenes/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="preload" href="fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
 </head>
 
-<body>
-    <header>
-        <a href="index.html" target="_self">
-            <img id="imagenSinSombra" src="imagenes/logoVacday.png" alt="imagen de agencia de turismo VACday" width="80" height="65" title="Vacday"></a>
-        <h1><i><span id="tituloPrincipal">¡Contáctanos o reserva tu viaje con Vacday!</span></i></h1>
+<body class="page-contacto">
+    <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+    <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+        <symbol id="icon-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+        <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+        <symbol id="icon-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+        <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+        <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+        <symbol id="icon-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+        <symbol id="icon-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+        <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+        <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+        <symbol id="icon-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></symbol>
+        <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+        <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+        <symbol id="icon-message" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></symbol>
+        <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+    </svg>
+
+    <header class="site-header" data-header>
+        <div class="container site-header__inner">
+            <a class="brand" href="index.html" aria-label="Vacday — Ir al inicio">
+                <img class="brand__logo" src="imagenes/logoVacday.png" alt="Logo de Vacday, agencia de turismo" width="160" height="131">
+                <span class="brand__tag">Agencia de<br>viajes</span>
+            </a>
+
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir menú de navegación" data-nav-toggle>
+                <svg class="icon icon--open" aria-hidden="true" focusable="false"><use href="#icon-menu"></use></svg>
+                <svg class="icon icon--close" aria-hidden="true" focusable="false"><use href="#icon-x"></use></svg>
+            </button>
+
+            <nav class="site-nav" id="primary-nav" aria-label="Navegación principal" data-nav>
+                <ul class="site-nav__list">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="destinos.html">Destinos</a></li>
+                    <li><a href="contactos.html" aria-current="page">Contacto</a></li>
+                </ul>
+                <a class="btn btn--primary btn--sm site-nav__cta" href="contactos.html#formulario">Planificá tu viaje</a>
+            </nav>
+        </div>
     </header>
 
-    <nav>
-        <ul>
-            <li><a href="index.html">Inicio</a></li>
-            <li><a href="destinos.html">Destinos</a></li>
-            <li><a href="contactos.html">Contacto</a></li>
-        </ul>
-    </nav>
+    <main id="contenido">
+        <section class="page-hero page-hero--contacto" aria-labelledby="contacto-title">
+            <div class="container page-hero__inner">
+                <nav class="breadcrumb" aria-label="Miga de pan">
+                    <a href="index.html">Inicio</a>
+                    <span aria-hidden="true">/</span>
+                    <span aria-current="page">Contacto</span>
+                </nav>
+                <p class="eyebrow eyebrow--light">Consultas y reservas</p>
+                <h1 id="contacto-title">Contactanos o reservá tu viaje <em>con Vacday.</em></h1>
+                <p>Contanos a dónde querés ir, en qué fechas y qué te gustaría hacer. Te respondemos con una propuesta personalizada.</p>
+            </div>
+        </section>
 
-    <main>
-        <section>
-            <h2>Formulario de Consulta o Reserva</h2>
-            <form>
+        <section class="section" aria-labelledby="formulario-title">
+            <div class="container contact-layout">
+                <div class="contact-form-wrap" id="formulario">
+                    <header class="section-head" data-reveal>
+                        <p class="eyebrow">Formulario de consulta o reserva</p>
+                        <h2 id="formulario-title">Contanos qué viaje <em>tenés en mente</em></h2>
+                        <p class="lead">Completá tus datos y prepararemos la consulta. Los campos marcados con <span class="req" aria-hidden="true">*</span> son obligatorios.</p>
+                    </header>
+
+                    <noscript>
+                        <p class="price-note">
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-info"></use></svg>
+                            <span>El formulario necesita JavaScript para validar los datos y preparar el correo. También podés escribirnos directamente a <a href="mailto:gestionestudiantil@unahur.edu.ar">gestionestudiantil@unahur.edu.ar</a>.</span>
+                        </p>
+                    </noscript>
+
+                    <form class="contact-form" id="formConsulta" method="post" data-contact-form data-reveal>
+                        <div class="form-row">
+                            <div class="field">
+                                <label for="nombre">Nombre y apellido <span class="req" aria-hidden="true">*</span></label>
+                                <input type="text" id="nombre" name="nombre" required minlength="2" maxlength="80" autocomplete="name" placeholder="Ej.: Ana Gómez" aria-describedby="error-nombre">
+                                <p class="field__error" id="error-nombre" data-error-for="nombre" hidden></p>
+                            </div>
+                            <div class="field">
+                                <label for="email">Correo electrónico <span class="req" aria-hidden="true">*</span></label>
+                                <input type="email" id="email" name="email" required maxlength="120" autocomplete="email" inputmode="email" placeholder="nombre@correo.com" aria-describedby="error-email">
+                                <p class="field__error" id="error-email" data-error-for="email" hidden></p>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="field">
+                                <label for="telefono">Teléfono <span class="optional">(opcional)</span></label>
+                                <input type="tel" id="telefono" name="telefono" maxlength="25" autocomplete="tel" inputmode="tel" placeholder="Ej.: +54 9 11 5555-5555" aria-describedby="error-telefono">
+                                <p class="field__error" id="error-telefono" data-error-for="telefono" hidden></p>
+                            </div>
+                            <div class="field">
+                                <label for="destino">Destino deseado <span class="optional">(opcional)</span></label>
+                                <input type="text" id="destino" name="destino" list="paises" maxlength="80" autocomplete="off" placeholder="Elegí o escribí un destino">
+                                <datalist id="paises">
+                                    <option value="Córdoba"></option>
+                                    <option value="Bariloche y Villa La Angostura"></option>
+                                    <option value="Ushuaia"></option>
+                                    <option value="Buenos Aires"></option>
+                                    <option value="Salta"></option>
+                                    <option value="Jujuy"></option>
+                                    <option value="Salta y Jujuy"></option>
+                                    <option value="Italia"></option>
+                                    <option value="Estados Unidos"></option>
+                                    <option value="Japón"></option>
+                                    <option value="México"></option>
+                                    <option value="Brasil"></option>
+                                </datalist>
+                                <p class="field__hint" data-destino-hint hidden></p>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="field">
+                                <label for="fecha">Fecha estimada de viaje <span class="optional">(opcional)</span></label>
+                                <input type="date" id="fecha" name="fecha" aria-describedby="error-fecha">
+                                <p class="field__error" id="error-fecha" data-error-for="fecha" hidden></p>
+                            </div>
+                            <div class="field">
+                                <label for="viajeros">Cantidad de viajeros <span class="optional">(opcional)</span></label>
+                                <select id="viajeros" name="viajeros">
+                                    <option value="">Seleccionar…</option>
+                                    <option value="1 viajero">1 viajero</option>
+                                    <option value="2 viajeros">2 viajeros</option>
+                                    <option value="3 viajeros">3 viajeros</option>
+                                    <option value="4 viajeros">4 viajeros</option>
+                                    <option value="5 o más viajeros">5 o más viajeros</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <fieldset class="field fieldset">
+                            <legend>Tipo de viaje <span class="optional">(opcional)</span></legend>
+                            <div class="choice-grid">
+                                <label class="choice"><input type="radio" name="tipoViaje" value="Aventura"><span>Aventura</span></label>
+                                <label class="choice"><input type="radio" name="tipoViaje" value="Descanso"><span>Descanso</span></label>
+                                <label class="choice"><input type="radio" name="tipoViaje" value="Cultural"><span>Cultural</span></label>
+                                <label class="choice"><input type="radio" name="tipoViaje" value="Luna de miel"><span>Luna de miel</span></label>
+                            </div>
+                        </fieldset>
+
+                        <fieldset class="field fieldset">
+                            <legend>Intereses <span class="optional">(podés seleccionar varios)</span></legend>
+                            <div class="choice-grid">
+                                <label class="choice"><input type="checkbox" name="intereses" value="Excursiones"><span>Excursiones</span></label>
+                                <label class="choice"><input type="checkbox" name="intereses" value="Gastronomía"><span>Gastronomía</span></label>
+                                <label class="choice"><input type="checkbox" name="intereses" value="Alojamiento"><span>Alojamiento</span></label>
+                                <label class="choice"><input type="checkbox" name="intereses" value="Asistencia al viajero"><span>Asistencia al viajero</span></label>
+                            </div>
+                        </fieldset>
+
+                        <div class="field field--comments">
+                            <label for="comentarios">Comentarios adicionales <span class="optional">(opcional)</span></label>
+                            <textarea id="comentarios" name="comentarios" maxlength="1000" rows="5" placeholder="Contanos fechas aproximadas, preferencias o cualquier duda que tengas." aria-describedby="contador-comentarios error-comentarios"></textarea>
+                            <span class="char-count" id="contador-comentarios" data-char-count>0 / 1000 caracteres</span>
+                            <p class="field__error" id="error-comentarios" data-error-for="comentarios" hidden></p>
+                        </div>
+
+                        <!-- Campo trampa para robots de spam: las personas no lo ven -->
+                        <div class="hp-field" aria-hidden="true">
+                            <label for="website">No completes este campo</label>
+                            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                        </div>
+
+                        <div class="field field--check">
+                            <label class="check" for="consentimiento">
+                                <input type="checkbox" id="consentimiento" name="consentimiento" required aria-describedby="error-consentimiento">
+                                <span>Autorizo a Vacday a usar mis datos únicamente para responder esta consulta. <a href="#privacidad">Ver política de privacidad</a>.</span>
+                            </label>
+                            <p class="field__error" id="error-consentimiento" data-error-for="consentimiento" hidden></p>
+                        </div>
+
+                        <div class="form-actions">
+                            <button class="btn btn--primary btn--lg" type="submit">Enviar consulta o pre-reserva <svg class="icon icon--arrow" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></button>
+                            <p class="form-privacy-note">
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-shield"></use></svg>
+                                <span>Tus datos se procesan en tu navegador. No se envían ni almacenan en este sitio.</span>
+                            </p>
+                        </div>
+                    </form>
+
+                    <div class="form-result" id="resultadoConsulta" data-form-result hidden tabindex="-1" role="region" aria-labelledby="resultado-titulo">
+                        <div class="form-result__head">
+                            <span class="form-result__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#icon-check"></use></svg></span>
+                            <h3 id="resultado-titulo">Tu consulta está lista para enviar</h3>
+                        </div>
+                        <p>Preparamos el mensaje con tus datos. Elegí <strong>Enviar por correo</strong> para abrirlo en tu cliente de email y envialo desde ahí. Si no se abre, copiá el texto y pegalo en un correo a <a href="mailto:gestionestudiantil@unahur.edu.ar">gestionestudiantil@unahur.edu.ar</a>.</p>
+                        <pre class="form-result__summary" data-result-summary></pre>
+                        <div class="form-result__actions">
+                            <a class="btn btn--primary" href="#" data-result-mailto>Enviar por correo <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-mail"></use></svg></a>
+                            <button class="btn btn--ghost" type="button" data-copy-summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-copy"></use></svg> Copiar consulta</button>
+                            <button class="btn btn--ghost" type="button" data-edit-form>Editar consulta</button>
+                        </div>
+                        <p class="copy-status" data-copy-status role="status" aria-live="polite"></p>
+                    </div>
+                </div>
+
+                <aside class="contact-aside" aria-label="Información de contacto">
+                    <section class="info-card" data-reveal>
+                        <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-pin"></use></svg> Información de contacto</h3>
+                        <ul class="info-list">
+                            <li>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-mail"></use></svg>
+                                <div><strong>Correo electrónico</strong><a href="mailto:gestionestudiantil@unahur.edu.ar">gestionestudiantil@unahur.edu.ar</a></div>
+                            </li>
+                            <li>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-phone"></use></svg>
+                                <div><strong>Teléfono</strong><span>11 xxxx-xxxx</span></div>
+                            </li>
+                            <li>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-clock"></use></svg>
+                                <div><strong>Horario de atención</strong><span>8:30 a 18:30 h</span></div>
+                            </li>
+                            <li>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-pin"></use></svg>
+                                <div><strong>Ubicación</strong><span>La Pampa, Argentina · Atención a todo el país</span></div>
+                            </li>
+                        </ul>
+                    </section>
+
+                    <section class="info-card" data-reveal>
+                        <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-message"></use></svg> Cómo sigue tu consulta</h3>
+                        <ol class="steps-list">
+                            <li><strong>Completá el formulario</strong> Con tus datos, destino y preferencias.</li>
+                            <li><strong>Preparamos tu propuesta</strong> Con vuelos, alojamiento, actividades y presupuesto estimado.</li>
+                            <li><strong>Confirmás tu viaje</strong> Revisás las condiciones y reservás con acompañamiento.</li>
+                        </ol>
+                    </section>
+
+                    <section class="info-card" data-reveal>
+                        <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-heart"></use></svg> Síguenos en redes sociales</h3>
+                        <div class="social-links">
+                            <a href="https://www.facebook.com/UNAHUR" target="_blank" rel="noopener noreferrer" aria-label="Facebook de UNAHUR (se abre en una pestaña nueva)">
+                                <img src="imagenes/facebookTransparente.png" alt="" width="60" height="60" loading="lazy">
+                            </a>
+                            <a href="https://www.instagram.com/unahurlingham/?utm_source=ig_web_button_share_sheet" target="_blank" rel="noopener noreferrer" aria-label="Instagram de UNAHUR (se abre en una pestaña nueva)">
+                                <img src="imagenes/instragramTransparente.png" alt="" width="60" height="60" loading="lazy">
+                            </a>
+                            <a class="social-link--wide" href="https://unahur.edu.ar/institucional/" target="_blank" rel="noopener noreferrer" aria-label="Universidad Nacional de Hurlingham (se abre en una pestaña nueva)">
+                                <img src="imagenes/universidadHurlinghamLogo.png" alt="" width="180" height="55" loading="lazy">
+                            </a>
+                        </div>
+                    </section>
+
+                    <section class="info-card info-card--privacy" data-reveal>
+                        <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-shield"></use></svg> Tus datos, protegidos</h3>
+                        <p>Este sitio no usa cookies ni rastreadores. El formulario funciona en tu navegador y no guarda información.</p>
+                        <p><a class="link-arrow" href="#privacidad">Leer política de privacidad <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a></p>
+                    </section>
+                </aside>
+            </div>
+        </section>
+
+        <section class="section section--tint" id="preguntas-frecuentes" aria-labelledby="faq-title">
+            <div class="container faq-layout">
                 <div>
-                    <label for="nombre">Nombre:</label>
-                    <input type="text" id="nombre" name="nombre" required>
+                    <header class="section-head" data-reveal>
+                        <p class="eyebrow">Preguntas frecuentes</p>
+                        <h2 id="faq-title">Antes de escribirnos, <em>quizás te sirva</em></h2>
+                        <p class="lead">Reunimos las dudas más habituales sobre consultas, precios, documentación y el funcionamiento de este sitio.</p>
+                    </header>
+
+                    <div class="privacy-box" id="privacidad" data-reveal>
+                        <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-shield"></use></svg> Privacidad y seguridad</h3>
+                        <p>Este sitio es estático y no utiliza cookies, analíticas ni rastreadores de terceros. El formulario de contacto valida los datos en tu navegador y prepara un correo para que lo envíes desde tu propio cliente de email: la información no se transmite ni se almacena en nuestros servidores.</p>
+                        <p>Los mapas de Google y los videos de YouTube solo se cargan cuando decidís activarlos, mediante un botón. Al hacerlo, esos servicios de terceros pueden aplicar sus propias políticas de privacidad y cookies. Hasta ese momento, la página no realiza ninguna conexión con ellos.</p>
+                    </div>
                 </div>
-                <div>
-                    <label for="email">Correo Electrónico:</label>
-                    <input type="email" id="email" name="email" required>
+
+                <div class="faq-list" data-reveal>
+                    <details class="faq-item" name="faq" open>
+                        <summary>¿Cómo hago una consulta o reserva? <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"></use></svg></summary>
+                        <div class="faq-item__body">
+                            <p>Completá el formulario con tu destino de interés, fechas estimadas y preferencias. Te contactamos para confirmar disponibilidad, servicios incluidos y condiciones antes de reservar.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item" name="faq">
+                        <summary>¿Los precios publicados son finales? <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"></use></svg></summary>
+                        <div class="faq-item__body">
+                            <p>Son precios estimados por persona en pesos argentinos. Pueden variar según temporada, disponibilidad y servicios elegidos. Antes de confirmar cualquier reserva te enviamos el presupuesto actualizado.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item" name="faq">
+                        <summary>¿Qué incluye un paquete turístico? <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"></use></svg></summary>
+                        <div class="faq-item__body">
+                            <p>Depende de cada propuesta. En la sección <a href="destinos.html#paquetes">Paquetes y precios</a> detallamos vuelos, alojamiento, traslados, excursiones y asistencias incluidas. También armamos paquetes a medida según tus intereses.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item" name="faq">
+                        <summary>¿Puedo viajar desde el interior del país? <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"></use></svg></summary>
+                        <div class="faq-item__body">
+                            <p>Sí. Vacday nace en La Pampa y opera para todo el país, con atención personalizada para viajeros del interior que buscan planificar sin complicaciones.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item" name="faq">
+                        <summary>¿Necesito visa o documentación especial? <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"></use></svg></summary>
+                        <div class="faq-item__body">
+                            <p>Depende del destino y de tu nacionalidad. En la ficha de cada destino incluimos recomendaciones generales; antes de viajar confirmá siempre los requisitos oficiales y la vigencia de tu pasaporte.</p>
+                        </div>
+                    </details>
                 </div>
-                <div>
-                    <label for="destino">Destino Deseado:</label>
-                    <input type="text" id="destino" name="destino" list="paises">
-                    <datalist id="paises">
-                        <option value="Argentina"></option>
-                        <option value="Brasil"></option>
-                        <option value="Italia"></option>
-                        <option value="Estados Unidos"></option>
-                        <option value="Japón"></option>
-                        <option value="México"></option>
-                        </datalist>
-                </div>
-                <div>
-                    <label for="fecha">Fecha Estimada:</label>
-                    <input type="date" id="fecha" name="fecha">
-                </div>
-                <div class="alineacion">
-                    <label>Tipo de Viaje:</label><br>
-                    <input type="radio" id="aventura" name="tipoViaje" value="aventura">
-                    <label for="aventura">Aventura</label>
-                    <input type="radio" id="descanso" name="tipoViaje" value="descanso">
-                    <label for="descanso">Descanso</label>
-                    <input type="radio" id="cultural" name="tipoViaje" value="cultural">
-                    <label for="cultural">Cultural</label>
-                </div>
-                <div>
-                    <label>Intereses (puedes seleccionar varios):</label><br>
-                    <input type="checkbox" id="excursiones" name="intereses" value="excursiones">
-                    <label for="excursiones">Excursiones</label>
-                    <input type="checkbox" id="gastronomia" name="intereses" value="gastronomia">
-                    <label for="gastronomia">Gastronomía</label>
-                    <input type="checkbox" id="alojamiento" name="intereses" value="alojamiento">
-                    <label for="alojamiento">Alojamiento</label>
-                </div>
-                <div>
-                    <label for="comentarios">Comentarios Adicionales:</label>
-                    <textarea id="comentarios" name="comentarios"></textarea>
-                </div>
-                <button type="submit">Enviar Consulta o Pre-reserva</button>
-            </form>
+            </div>
         </section>
     </main>
 
-    <aside>
-        <section>
-            <h3>Información de Contacto</h3>
-            <p><strong>Dirección:</strong>gestionestudiantil@unahur.edu.ar</p>
-            <p><strong>Teléfono:</strong> 11 xxxx-xxxx</p>
-            <p><strong>Horarios de Atención:</strong>8:30 a 18:30</p>
-        </section>
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a class="brand" href="index.html" aria-label="Vacday — Ir al inicio">
+                    <img class="brand__logo" src="imagenes/logoVacday.png" alt="Logo de Vacday" width="160" height="131" loading="lazy">
+                </a>
+                <p>Agencia de turismo integral en La Pampa, Argentina. Conectamos La Pampa con el mundo, y el mundo con vos.</p>
+                <div class="footer-social">
+                    <span class="footer-title">Seguinos</span>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/UNAHUR" target="_blank" rel="noopener noreferrer" aria-label="Facebook de UNAHUR (se abre en una pestaña nueva)">
+                            <img src="imagenes/facebookTransparente.png" alt="" width="60" height="60" loading="lazy">
+                        </a>
+                        <a href="https://www.instagram.com/unahurlingham/?utm_source=ig_web_button_share_sheet" target="_blank" rel="noopener noreferrer" aria-label="Instagram de UNAHUR (se abre en una pestaña nueva)">
+                            <img src="imagenes/instragramTransparente.png" alt="" width="60" height="60" loading="lazy">
+                        </a>
+                        <a class="social-link--wide" href="https://unahur.edu.ar/institucional/" target="_blank" rel="noopener noreferrer" aria-label="Universidad Nacional de Hurlingham (se abre en una pestaña nueva)">
+                            <img src="imagenes/universidadHurlinghamLogo.png" alt="" width="180" height="55" loading="lazy">
+                        </a>
+                    </div>
+                </div>
+            </div>
 
-        <section>
-            <h3>Síguenos en Redes Sociales</h3>
-            <a href="https://www.facebook.com/UNAHUR" target="_blank" aria-label="Facebook"><img src="imagenes/facebookTransparente.png" alt="logo de imagen de Facebook" width="50" height="50"></a>
-            <a href="https://www.instagram.com/unahurlingham/?utm_source=ig_web_button_share_sheet" target="_blank" aria-label="Instagram"><img src="imagenes/instragramTransparente.png" alt="logo de imagen de Instagram" width="20" height="20"></a>
-            <a href="https://unahur.edu.ar/institucional/" target="_blank" aria-label="PaginaDeLaCompañia"><img src="imagenes/universidadHurlinghamLogo.png" alt="Twitter" width="100" height="30"></a>
-        </section>
-    </aside>
+            <nav aria-label="Enlaces del sitio">
+                <h2 class="footer-title">Explorar</h2>
+                <ul class="footer-links">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="index.html#quienes-somos">¿Quiénes somos?</a></li>
+                    <li><a href="index.html#que-hacemos">¿Qué hacemos?</a></li>
+                    <li><a href="index.html#testimonios">Testimonios</a></li>
+                    <li><a href="destinos.html">Destinos</a></li>
+                    <li><a href="destinos.html#paquetes">Paquetes y precios</a></li>
+                    <li><a href="contactos.html">Contacto y reservas</a></li>
+                </ul>
+            </nav>
 
-    <footer>
-        <pre>Autor:Eric Gabriel Castillo <br>Comisión 6</pre>
+            <div>
+                <h2 class="footer-title">Destinos destacados</h2>
+                <ul class="footer-links">
+                    <li><a href="destinos.html#bariloche">Bariloche y Villa La Angostura</a></li>
+                    <li><a href="destinos.html#ushuaia">Ushuaia</a></li>
+                    <li><a href="destinos.html#buenosAiresCiudad">Buenos Aires</a></li>
+                    <li><a href="destinos.html#italiaTour">Italia</a></li>
+                    <li><a href="destinos.html#japonCiudades">Japón</a></li>
+                    <li><a href="destinos.html#brasil">Brasil</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h2 class="footer-title">Contacto</h2>
+                <ul class="footer-contact">
+                    <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-mail"></use></svg> <a href="mailto:gestionestudiantil@unahur.edu.ar">gestionestudiantil@unahur.edu.ar</a></li>
+                    <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-phone"></use></svg> <span>11 xxxx-xxxx</span></li>
+                    <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-clock"></use></svg> <span>Horario de atención: 8:30 a 18:30 h</span></li>
+                    <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-pin"></use></svg> <span>La Pampa, Argentina</span></li>
+                </ul>
+                <div class="footer-audio">
+                    <span class="footer-title" id="audio-label">Música ambiental</span>
+                    <audio controls preload="none" aria-labelledby="audio-label">
+                        <source src="audio/audioAmbientalVacday.m4a" type="audio/mp4">
+                        Tu navegador no admite la reproducción de audio HTML5. Podés <a href="audio/audioAmbientalVacday.m4a">descargar el audio</a>.
+                    </audio>
+                </div>
+            </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <p>© <span data-year>2026</span> Vacday · Agencia de turismo. Todos los derechos reservados.</p>
+            <p>Proyecto académico: <strong>Eric Gabriel Castillo</strong> · Comisión 6 · UNAHUR</p>
+        </div>
     </footer>
+
+    <button class="to-top" type="button" aria-label="Volver arriba" data-to-top>
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up"></use></svg>
+    </button>
 </body>
+
 </html>

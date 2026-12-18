@@ -1,0 +1,26 @@
+{
+    "name": "Vacday — Agencia de turismo",
+    "short_name": "Vacday",
+    "description": "Agencia de turismo integral en La Pampa, Argentina: pasajes aéreos, paquetes nacionales e internacionales y viajes a medida.",
+    "lang": "es-AR",
+    "dir": "ltr",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "background_color": "#fbf7f0",
+    "theme_color": "#0a2342",
+    "icons": [
+        {
+            "src": "imagenes/favicon.png",
+            "sizes": "64x64",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "imagenes/apple-touch-icon.png",
+            "sizes": "180x180",
+            "type": "image/png",
+            "purpose": "any"
+        }
+    ]
+}

@@ -1,0 +1,6 @@
+# Vacday — Agencia de turismo (La Pampa, Argentina)
+# Permitimos la indexación de todo el sitio público.
+
+User-agent: *
+Allow: /
+Disallow: /404.html
